@@ -22,6 +22,10 @@ public class App extends Application {
     @FXML
     private static TableView<Patient> table;
 
+    public static String getMessage(String key) {
+        return messages.getString(key);
+    }
+
     @Override
     public void start(Stage stage) throws IOException {
         Locale.setDefault(Locale.ENGLISH);
