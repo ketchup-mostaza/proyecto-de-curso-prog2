@@ -32,6 +32,8 @@ public class App extends Application {
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages");
         scene = new Scene(loadFXML("primary"), 640, 480);
         stage.setScene(scene);
+        stage.setMinWidth(640);
+        stage.setMinHeight(480);
         stage.show();
     }
 
