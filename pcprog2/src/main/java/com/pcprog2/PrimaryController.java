@@ -10,10 +10,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
-import javafx.scene.control.DialogPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -32,12 +30,6 @@ public class PrimaryController implements Initializable {
         columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumberProperty());
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/" + fxml + ".fxml"),
-                App.getMessages());
-        return fxmlLoader.load();
-    }
-
     @FXML
     private void exitApp() {
         Platform.exit();
@@ -47,7 +39,8 @@ public class PrimaryController implements Initializable {
     private void showAddPatientDialog() throws IOException {
         var dialog = new Dialog<ButtonType>();
         dialog.setTitle(App.getMessages().getString("ui.dialogAddPatient.title"));
-        dialog.setDialogPane((DialogPane) loadFXML("add_dialog"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/add_dialog.fxml"), App.getMessages());
+        dialog.setDialogPane(fxmlLoader.load());
         dialog.showAndWait();
     }
 
