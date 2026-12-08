@@ -17,7 +17,12 @@
    <children>
       <MenuBar>
          <Menu text="%ui.menuBar.file">
+            <MenuItem text="%ui.menuBar.file.importData" />
+            <MenuItem text="%ui.menuBar.file.exportData" />
             <MenuItem text="%ui.menuBar.file.exit" onAction="#exitApp" />
+         </Menu>
+         <Menu text="%ui.menuBar.patients">
+            <MenuItem text="%ui.menuBar.patients.add" onAction="#showAddPatientDialog" />
          </Menu>
       </MenuBar>
       <VBox spacing="10.0">
