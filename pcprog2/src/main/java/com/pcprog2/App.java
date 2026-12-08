@@ -16,6 +16,9 @@ import com.pcprog2.models.Patient;
 
 public class App extends Application {
 
+    private static final int DEFAULT_WIDTH = 800;
+    private static final int DEFAULT_HEIGHT = 600;
+
     private static ResourceBundle messages;
     private static Scene scene;
 
@@ -30,10 +33,10 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         Locale.setDefault(Locale.ENGLISH);
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages");
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("primary"), DEFAULT_WIDTH, DEFAULT_HEIGHT);
         stage.setScene(scene);
-        stage.setMinWidth(640);
-        stage.setMinHeight(480);
+        stage.setMinWidth(DEFAULT_WIDTH);
+        stage.setMinHeight(DEFAULT_HEIGHT);
         stage.show();
     }
 
