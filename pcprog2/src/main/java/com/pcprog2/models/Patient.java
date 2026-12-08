@@ -3,10 +3,12 @@ package com.pcprog2.models;
 import com.pcprog2.App;
 import com.pcprog2.models.misc.IntegrityException;
 
+import javafx.beans.property.SimpleStringProperty;
+
 public abstract class Patient {
 
-    private String name;
-    private String idNumber;
+    private SimpleStringProperty nameProperty;
+    private SimpleStringProperty idNumberProperty;
 
     protected Patient(String name, String idNumber) throws IntegrityException {
         if (name.length() == 0) {
@@ -16,16 +18,16 @@ public abstract class Patient {
             throw new IntegrityException(App.getMessages().getString("models.patient.invalidIdNumberError"));
         }
 
-        this.name = name;
-        this.idNumber = idNumber;
+        nameProperty = new SimpleStringProperty(name);
+        idNumberProperty = new SimpleStringProperty(idNumber);
     }
 
-    public String getName() {
-        return name;
+    public SimpleStringProperty getNameProperty() {
+        return nameProperty;
     }
 
-    public String getIdNumber() {
-        return idNumber;
+    public SimpleStringProperty getIdNumberProperty() {
+        return idNumberProperty;
     }
 
 }

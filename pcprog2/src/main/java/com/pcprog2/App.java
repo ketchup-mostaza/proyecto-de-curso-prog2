@@ -1,18 +1,14 @@
 package com.pcprog2;
 
 import javafx.application.Application;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.Locale;
 import java.util.ResourceBundle;
-
-import com.pcprog2.models.Patient;
 
 public class App extends Application {
 
@@ -21,9 +17,6 @@ public class App extends Application {
 
     private static ResourceBundle messages;
     private static Scene scene;
-
-    @FXML
-    private static TableView<Patient> table;
 
     public static ResourceBundle getMessages() {
         return messages;
