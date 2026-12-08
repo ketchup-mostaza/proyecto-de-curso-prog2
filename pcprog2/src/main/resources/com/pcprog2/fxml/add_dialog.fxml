@@ -15,11 +15,7 @@
         <GridPane hgap="10.0" vgap="10.0">
             <Label GridPane.columnIndex="0" GridPane.rowIndex="0"
                 text="%ui.dialogAddPatient.patientKind" />
-            <ChoiceBox GridPane.columnIndex="1" GridPane.rowIndex="0" value="${childChoice}">
-                <String fx:id="childChoice" fx:value="A child" />
-                <String fx:value="An adult" />
-                <String fx:value="An old adult" />
-            </ChoiceBox>
+            <ChoiceBox fx:id="choiceBox" GridPane.columnIndex="1" GridPane.rowIndex="0" />
             <Label GridPane.columnIndex="0" GridPane.rowIndex="1" text="%ui.dialogAddPatient.name" />
             <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label GridPane.columnIndex="0" GridPane.rowIndex="2"
