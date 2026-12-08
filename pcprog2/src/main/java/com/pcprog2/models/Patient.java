@@ -10,10 +10,10 @@ public abstract class Patient {
 
     protected Patient(String name, String idNumber) throws IntegrityException {
         if (name.length() == 0) {
-            throw new IntegrityException(App.getMessage("models.patient.invalidNameError"));
+            throw new IntegrityException(App.getMessages().getString("models.patient.invalidNameError"));
         }
         if (idNumber.length() == 0) {
-            throw new IntegrityException(App.getMessage("models.patient.invalidIdNumberError"));
+            throw new IntegrityException(App.getMessages().getString("models.patient.invalidIdNumberError"));
         }
 
         this.name = name;

@@ -25,8 +25,8 @@ public class App extends Application {
     @FXML
     private static TableView<Patient> table;
 
-    public static String getMessage(String key) {
-        return messages.getString(key);
+    public static ResourceBundle getMessages() {
+        return messages;
     }
 
     @Override
@@ -41,7 +41,7 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("fxml/" + fxml + ".fxml"), messages);
+        var fxmlLoader = new FXMLLoader(App.class.getResource("fxml/" + fxml + ".fxml"), messages);
         return fxmlLoader.load();
     }
 

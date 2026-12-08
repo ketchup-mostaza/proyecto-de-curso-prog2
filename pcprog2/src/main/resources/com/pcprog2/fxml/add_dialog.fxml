@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ButtonType?>
+
+<DialogPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.pcprog2.DialogController">
+    <content>
+        <GridPane hgap="10.0" vgap="10.0">
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="0"
+                text="%ui.dialogAddPatient.patientKind" />
+            <ChoiceBox GridPane.columnIndex="1" GridPane.rowIndex="0" value="${childChoice}">
+                <String fx:id="childChoice" fx:value="A child" />
+                <String fx:value="An adult" />
+                <String fx:value="An old adult" />
+            </ChoiceBox>
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="1" text="%ui.dialogAddPatient.name" />
+            <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="2"
+                text="%ui.dialogAddPatient.idNumber" />
+            <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        </GridPane>
+    </content>
+    <buttonTypes>
+        <ButtonType text="Cancel" buttonData="CANCEL_CLOSE" />
+        <ButtonType text="OK" buttonData="OK_DONE" />
+    </buttonTypes>
+</DialogPane>
