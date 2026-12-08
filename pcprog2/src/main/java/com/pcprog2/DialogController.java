@@ -6,11 +6,28 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.TextField;
 
 public class DialogController implements Initializable {
 
     @FXML
     private ChoiceBox<String> choiceBox;
+    @FXML
+    private TextField name;
+    @FXML
+    private TextField idNumber;
+
+    public ChoiceBox<String> getChoiceBox() {
+        return choiceBox;
+    }
+
+    public TextField getName() {
+        return name;
+    }
+
+    public TextField getIdNumber() {
+        return idNumber;
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {

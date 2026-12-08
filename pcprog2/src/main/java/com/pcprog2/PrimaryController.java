@@ -4,16 +4,23 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.pcprog2.models.AdultPatient;
+import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.OldPatient;
 import com.pcprog2.models.Patient;
+import com.pcprog2.models.misc.IntegrityException;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonBar.ButtonData;
 
 public class PrimaryController implements Initializable {
 
@@ -39,9 +46,42 @@ public class PrimaryController implements Initializable {
     private void showAddPatientDialog() throws IOException {
         var dialog = new Dialog<ButtonType>();
         dialog.setTitle(App.getMessages().getString("ui.dialogAddPatient.title"));
-        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/add_dialog.fxml"), App.getMessages());
+        var messages = App.getMessages();
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/add_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
-        dialog.showAndWait();
+        DialogController controller = fxmlLoader.getController();
+        boolean showDialog;
+        do {
+            showDialog = false;
+            var result = dialog.showAndWait();
+            if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
+                var type = controller.getChoiceBox().getValue();
+                var name = controller.getName().getText();
+                var idNumber = controller.getIdNumber().getText();
+                try {
+                    var items = table.getItems();
+                    if (items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                        throw new IntegrityException(messages.getString("models.table.nameExistsError"));
+                    }
+                    if (items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                        throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
+                    }
+                    if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
+                        items.add(new ChildPatient(name, idNumber));
+                    } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
+                        items.add(new AdultPatient(name, idNumber));
+                    } else { // %ui.dialogAddPatient.old
+                        items.add(new OldPatient(name, idNumber));
+                    }
+                } catch (IntegrityException e) {
+                    var alert = new Alert(AlertType.ERROR);
+                    alert.setTitle(messages.getString("ui.dialogAddPatient.error.title"));
+                    alert.setContentText(e.getMessage() + ".");
+                    alert.showAndWait();
+                    showDialog = true;
+                }
+            }
+        } while (showDialog);
     }
 
 }
