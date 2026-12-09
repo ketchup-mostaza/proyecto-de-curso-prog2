@@ -1,6 +1,17 @@
 package com.pcprog2;
 
+import java.io.IOException;
+
+import com.pcprog2.models.misc.IntegrityException;
+
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 
@@ -16,6 +27,8 @@ public class EditDialogController {
     private RadioButton sexMasc;
     @FXML
     private TextField address;
+    @FXML
+    private ListView<Integer> results;
 
     public TextField getName() {
         return name;
@@ -35,6 +48,41 @@ public class EditDialogController {
 
     public TextField getAddress() {
         return address;
+    }
+
+    public ListView<Integer> getResults() {
+        return results;
+    }
+
+    @FXML
+    private void addResult() throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.dialogAddResult.title"));
+        var fxmlLoader = new FXMLLoader(DialogController.class.getResource("fxml/add_result_dialog.fxml"), messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        AddResultDialogController controller = fxmlLoader.getController();
+        var controllerResult = controller.getResult();
+        boolean showDialog;
+        do {
+            showDialog = false;
+            var result = dialog.showAndWait();
+            if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
+                try {
+                    var value = controllerResult.getValue();
+                    if (value < 0 || value > 100) {
+                        throw new IntegrityException(messages.getString("models.patients.invalidResultError"));
+                    }
+                    results.getItems().add(value);
+                } catch (IntegrityException e) {
+                    var alert = new Alert(AlertType.ERROR);
+                    alert.setTitle(messages.getString("ui.dialogAddResult.error.title"));
+                    alert.setContentText(e.getMessage());
+                    alert.showAndWait();
+                    showDialog = true;
+                }
+            }
+        } while (showDialog);
     }
 
 }

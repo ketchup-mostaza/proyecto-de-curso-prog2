@@ -11,6 +11,7 @@ import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
 import com.pcprog2.models.OldPatient;
 import com.pcprog2.models.Patient;
+import com.pcprog2.models.Results;
 import com.pcprog2.models.Sex;
 import com.pcprog2.models.Sex.SexKind;
 import com.pcprog2.models.misc.IntegrityException;
@@ -59,6 +60,7 @@ public class PrimaryController implements Initializable {
                         try {
                             showEditPatientDialog(patient);
                         } catch (IOException e) {
+                            System.out.println(e.getMessage());
                         }
                     });
                     var menuDelete = new MenuItem(messages.getString("ui.table.contextMenu.delete"));
@@ -116,6 +118,7 @@ public class PrimaryController implements Initializable {
                     var name = new Name(controller.getName().getText());
                     var idNumber = new IdNumber(controller.getIdNumber().getText());
                     var address = new Address(controller.getAddress().getText());
+                    var results = new Results();
                     SexKind sexKind;
                     if (controller.getSexFem().isSelected()) {
                         sexKind = SexKind.FEM;
@@ -131,12 +134,13 @@ public class PrimaryController implements Initializable {
                     if (items.stream().anyMatch(p -> p.getIdNumber().equals(idNumber))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
+                    results.addAll(controller.getResults().getItems());
                     if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
-                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address));
+                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results));
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
-                        items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address));
+                        items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address, results));
                     } else { // %ui.dialogAddPatient.old
-                        items.add(new OldPatient(name, idNumber, new Sex(sexKind), address));
+                        items.add(new OldPatient(name, idNumber, new Sex(sexKind), address, results));
                     }
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
@@ -171,6 +175,7 @@ public class PrimaryController implements Initializable {
         var controllerSexFem = controller.getSexFem();
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
+        var controllerResults = controller.getResults().getItems();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -179,6 +184,7 @@ public class PrimaryController implements Initializable {
             controllerSexMasc.setSelected(true);
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
+        controllerResults.addAll(patient.getResults().getList());
         boolean showDialog;
         do {
             showDialog = false;
@@ -208,7 +214,7 @@ public class PrimaryController implements Initializable {
                     patient.getIdNumber().setValue(idNumber);
                     patient.getSex().setKind(sexKind);
                     patient.getAddress().setValue(address);
-
+                    patient.getResults().setAll(controllerResults);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));
@@ -232,6 +238,7 @@ public class PrimaryController implements Initializable {
         var controllerSexFem = controller.getSexFem();
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
+        var controllerResults = controller.getResults().getItems();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -240,6 +247,7 @@ public class PrimaryController implements Initializable {
             controllerSexMasc.setSelected(true);
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
+        controllerResults.addAll(patient.getResults().getList());
         boolean showDialog;
         do {
             showDialog = false;
@@ -269,6 +277,7 @@ public class PrimaryController implements Initializable {
                     patient.getIdNumber().setValue(idNumber);
                     patient.getSex().setKind(sexKind);
                     patient.getAddress().setValue(address);
+                    patient.getResults().setAll(controllerResults);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));
@@ -292,6 +301,7 @@ public class PrimaryController implements Initializable {
         var controllerSexFem = controller.getSexFem();
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
+        var controllerResults = controller.getResults().getItems();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -300,6 +310,7 @@ public class PrimaryController implements Initializable {
             controllerSexMasc.setSelected(true);
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
+        controllerResults.addAll(patient.getResults().getList());
         boolean showDialog;
         do {
             showDialog = false;
@@ -329,6 +340,7 @@ public class PrimaryController implements Initializable {
                     patient.getIdNumber().setValue(idNumber);
                     patient.getSex().setKind(sexKind);
                     patient.getAddress().setValue(address);
+                    patient.getResults().setAll(controllerResults);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));

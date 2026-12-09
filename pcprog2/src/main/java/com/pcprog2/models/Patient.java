@@ -8,12 +8,15 @@ public abstract class Patient {
     private IdNumber idNumber;
     private Sex sex;
     private Address address;
+    private Results results;
 
-    protected Patient(Name name, IdNumber idNumber, Sex sex, Address address) throws IntegrityException {
+    protected Patient(Name name, IdNumber idNumber, Sex sex, Address address, Results results)
+            throws IntegrityException {
         this.name = name;
         this.idNumber = idNumber;
         this.sex = sex;
         this.address = address;
+        this.results = results;
     }
 
     public Name getName() {
@@ -30,6 +33,10 @@ public abstract class Patient {
 
     public Address getAddress() {
         return address;
+    }
+
+    public Results getResults() {
+        return results;
     }
 
 }

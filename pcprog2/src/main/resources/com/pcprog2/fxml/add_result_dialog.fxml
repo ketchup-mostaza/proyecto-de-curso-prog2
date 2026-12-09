@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory?>
+<?import javafx.scene.control.ButtonType?>
+
+<DialogPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.pcprog2.AddResultDialogController">
+    <content>
+        <VBox>
+            <VBox.vgrow>
+                <Priority fx:constant="ALWAYS" />
+            </VBox.vgrow>
+            <children>
+                <Spinner fx:id="result">
+                    <valueFactory>
+                        <SpinnerValueFactory.IntegerSpinnerValueFactory min="0" max="0" />
+                    </valueFactory>
+                </Spinner>
+            </children>
+        </VBox>
+    </content>
+    <buttonTypes>
+        <ButtonType text="Cancel" buttonData="CANCEL_CLOSE" />
+        <ButtonType text="OK" buttonData="OK_DONE" />
+    </buttonTypes>
+</DialogPane>
