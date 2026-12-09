@@ -43,6 +43,8 @@
                                 toggleGroup="$sexGroup" text="%ui.dialog.sexMasc" />
                         </children>
                     </GridPane>
+                    <Label GridPane.columnIndex="0" GridPane.rowIndex="3" text="%ui.dialog.address" />
+                    <TextField fx:id="address" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                 </children>
             </GridPane>
         </VBox>

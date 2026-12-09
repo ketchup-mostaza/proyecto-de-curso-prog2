@@ -7,31 +7,29 @@ public abstract class Patient {
     private Name name;
     private IdNumber idNumber;
     private Sex sex;
+    private Address address;
 
-    protected Patient(Name name, IdNumber idNumber, Sex sex) throws IntegrityException {
-        setName(name);
-        setIdNumber(idNumber);
+    protected Patient(Name name, IdNumber idNumber, Sex sex, Address address) throws IntegrityException {
+        this.name = name;
+        this.idNumber = idNumber;
         this.sex = sex;
+        this.address = address;
     }
 
     public Name getName() {
         return name;
     }
 
-    public void setName(Name name) {
-        this.name = name;
-    }
-
     public IdNumber getIdNumber() {
         return idNumber;
     }
 
-    public void setIdNumber(IdNumber idNumber) {
-        this.idNumber = idNumber;
-    }
-
     public Sex getSex() {
         return sex;
+    }
+
+    public Address getAddress() {
+        return address;
     }
 
 }

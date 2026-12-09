@@ -4,8 +4,8 @@ import com.pcprog2.models.misc.IntegrityException;
 
 public class OldPatient extends Patient {
 
-    public OldPatient(Name name, IdNumber idNumber, Sex sex) throws IntegrityException {
-        super(name, idNumber, sex);
+    public OldPatient(Name name, IdNumber idNumber, Sex sex, Address address) throws IntegrityException {
+        super(name, idNumber, sex, address);
     }
 
 }

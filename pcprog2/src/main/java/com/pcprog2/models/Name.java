@@ -11,7 +11,8 @@ public class Name {
     private SimpleStringProperty property;
 
     public Name(String name) throws IntegrityException {
-        property = new SimpleStringProperty(name);
+        property = new SimpleStringProperty();
+        setValue(name);
     }
 
     public ReadOnlyStringProperty getProperty() {

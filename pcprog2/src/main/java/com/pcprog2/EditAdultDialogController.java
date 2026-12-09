@@ -14,6 +14,8 @@ public class EditAdultDialogController {
     private RadioButton sexFem;
     @FXML
     private RadioButton sexMasc;
+    @FXML
+    private TextField address;
 
     public TextField getName() {
         return name;
@@ -29,6 +31,10 @@ public class EditAdultDialogController {
 
     public RadioButton getSexMasc() {
         return sexMasc;
+    }
+
+    public TextField getAddress() {
+        return address;
     }
 
 }

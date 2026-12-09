@@ -21,6 +21,8 @@ public class DialogController implements Initializable {
     private RadioButton sexFem;
     @FXML
     private RadioButton sexMasc;
+    @FXML
+    private TextField address;
 
     public ChoiceBox<String> getChoiceBox() {
         return choiceBox;
@@ -40,6 +42,10 @@ public class DialogController implements Initializable {
 
     public RadioButton getSexMasc() {
         return sexMasc;
+    }
+
+    public TextField getAddress() {
+        return address;
     }
 
     @Override

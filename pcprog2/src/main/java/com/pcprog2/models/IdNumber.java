@@ -11,7 +11,8 @@ public class IdNumber {
     private SimpleStringProperty property;
 
     public IdNumber(String idNumber) throws IntegrityException {
-        property = new SimpleStringProperty(idNumber);
+        property = new SimpleStringProperty();
+        setValue(idNumber);
     }
 
     public ReadOnlyStringProperty getProperty() {
