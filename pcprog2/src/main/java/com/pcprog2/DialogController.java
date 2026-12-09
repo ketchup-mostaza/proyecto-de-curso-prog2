@@ -5,6 +5,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.pcprog2.models.misc.IntegrityException;
+import com.pcprog2.models.misc.ResultsListCell;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,7 +14,6 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioButton;
@@ -79,7 +79,7 @@ public class DialogController implements Initializable {
         choiceBox.setValue(choices[0]);
         choiceBox.getItems().setAll(choices);
         results.setCellFactory(list -> {
-            var cell = new ListCell<Integer>();
+            var cell = new ResultsListCell();
             cell.setOnMouseClicked(ev -> {
                 if (ev.getButton() == MouseButton.SECONDARY) {
                     var menuDelete = new MenuItem(bundle.getString("ui.dialog.results.contextMenu.delete"));
