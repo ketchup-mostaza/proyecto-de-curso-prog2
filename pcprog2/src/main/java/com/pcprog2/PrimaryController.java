@@ -175,10 +175,82 @@ public class PrimaryController implements Initializable {
         } while (showDialog);
     }
 
-    private void showEditAdultPatientDialog(AdultPatient patient) {
+    private void showEditAdultPatientDialog(AdultPatient patient) throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.dialogEditAdultPatient.title"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_adult_dialog.fxml"), messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        EditAdultDialogController controller = fxmlLoader.getController();
+        controller.getName().setText(patient.getNameProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        boolean showDialog;
+        do {
+            showDialog = false;
+            var result = dialog.showAndWait();
+            if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
+                var name = controller.getName().getText();
+                var idNumber = controller.getIdNumber().getText();
+                try {
+                    var items = table.getItems();
+                    if (!patient.getNameProperty().getValue().equals(name)
+                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                        throw new IntegrityException(messages.getString("models.table.nameExistsError"));
+                    }
+                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                        throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
+                    }
+                    patient.setNameProperty(name);
+                    patient.setIdNumberProperty(idNumber);
+                } catch (IntegrityException e) {
+                    var alert = new Alert(AlertType.ERROR);
+                    alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));
+                    alert.setContentText(e.getMessage() + ".");
+                    alert.showAndWait();
+                    showDialog = true;
+                }
+            }
+        } while (showDialog);
     }
 
-    private void showEditOldPatientDialog(OldPatient patient) {
+    private void showEditOldPatientDialog(OldPatient patient) throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.dialogEditOldPatient.title"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_old_dialog.fxml"), messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        EditOldDialogController controller = fxmlLoader.getController();
+        controller.getName().setText(patient.getNameProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        boolean showDialog;
+        do {
+            showDialog = false;
+            var result = dialog.showAndWait();
+            if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
+                var name = controller.getName().getText();
+                var idNumber = controller.getIdNumber().getText();
+                try {
+                    var items = table.getItems();
+                    if (!patient.getNameProperty().getValue().equals(name)
+                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                        throw new IntegrityException(messages.getString("models.table.nameExistsError"));
+                    }
+                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                        throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
+                    }
+                    patient.setNameProperty(name);
+                    patient.setIdNumberProperty(idNumber);
+                } catch (IntegrityException e) {
+                    var alert = new Alert(AlertType.ERROR);
+                    alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));
+                    alert.setContentText(e.getMessage() + ".");
+                    alert.showAndWait();
+                    showDialog = true;
+                }
+            }
+        } while (showDialog);
     }
 
 }
