@@ -52,7 +52,7 @@ public class PrimaryController implements Initializable {
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
             row.setOnMouseClicked(ev -> {
-                if (ev.getButton() == MouseButton.SECONDARY) {
+                if (row.getItem() != null && ev.getButton() == MouseButton.SECONDARY) {
                     var menuEdit = new MenuItem(bundle.getString("ui.table.contextMenu.edit"));
                     var patient = table.getItems().get(row.getIndex());
                     menuEdit.setOnAction(arg0 -> {
