@@ -16,10 +16,10 @@
             <Label GridPane.columnIndex="0" GridPane.rowIndex="0"
                 text="%ui.dialogAddPatient.patientKind" />
             <ChoiceBox fx:id="choiceBox" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <Label GridPane.columnIndex="0" GridPane.rowIndex="1" text="%ui.dialogAddPatient.name" />
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="1" text="%ui.dialog.name" />
             <TextField fx:id="name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label GridPane.columnIndex="0" GridPane.rowIndex="2"
-                text="%ui.dialogAddPatient.idNumber" />
+                text="%ui.dialog.idNumber" />
             <TextField fx:id="idNumber" GridPane.columnIndex="1" GridPane.rowIndex="2" />
         </GridPane>
     </content>

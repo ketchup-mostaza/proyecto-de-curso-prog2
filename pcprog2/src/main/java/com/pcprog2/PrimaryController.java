@@ -48,7 +48,12 @@ public class PrimaryController implements Initializable {
                     var messages = App.getMessages();
                     var menuEdit = new MenuItem(messages.getString("ui.table.contextMenu.edit"));
                     var patient = table.getItems().get(row.getIndex());
-                    menuEdit.setOnAction(arg0 -> showEditPatientDialog(patient));
+                    menuEdit.setOnAction(arg0 -> {
+                        try {
+                            showEditPatientDialog(patient);
+                        } catch (IOException e) {
+                        }
+                    });
                     var menuDelete = new MenuItem(messages.getString("ui.table.contextMenu.delete"));
                     menuDelete.setOnAction(arg0 -> table.getItems().remove(patient));
                     var contextMenu = new ContextMenu(menuEdit, menuDelete);
@@ -82,8 +87,8 @@ public class PrimaryController implements Initializable {
     @FXML
     private void showAddPatientDialog() throws IOException {
         var dialog = new Dialog<ButtonType>();
-        dialog.setTitle(App.getMessages().getString("ui.dialogAddPatient.title"));
         var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.dialogAddPatient.title"));
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/add_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         DialogController controller = fxmlLoader.getController();
@@ -121,7 +126,59 @@ public class PrimaryController implements Initializable {
         } while (showDialog);
     }
 
-    private void showEditPatientDialog(Patient patient) {
+    private void showEditPatientDialog(Patient patient) throws IOException {
+        if (patient instanceof ChildPatient) {
+            showEditChildPatientDialog((ChildPatient) patient);
+        } else if (patient instanceof AdultPatient) {
+            showEditAdultPatientDialog((AdultPatient) patient);
+        } else { // patient instanceof OldPatient
+            showEditOldPatientDialog((OldPatient) patient);
+        }
+    }
+
+    private void showEditChildPatientDialog(ChildPatient patient) throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.dialogEditChildPatient.title"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_child_dialog.fxml"), messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        EditChildDialogController controller = fxmlLoader.getController();
+        controller.getName().setText(patient.getNameProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        boolean showDialog;
+        do {
+            showDialog = false;
+            var result = dialog.showAndWait();
+            if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
+                var name = controller.getName().getText();
+                var idNumber = controller.getIdNumber().getText();
+                try {
+                    var items = table.getItems();
+                    if (!patient.getNameProperty().getValue().equals(name)
+                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                        throw new IntegrityException(messages.getString("models.table.nameExistsError"));
+                    }
+                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                        throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
+                    }
+                    patient.setNameProperty(name);
+                    patient.setIdNumberProperty(idNumber);
+                } catch (IntegrityException e) {
+                    var alert = new Alert(AlertType.ERROR);
+                    alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));
+                    alert.setContentText(e.getMessage() + ".");
+                    alert.showAndWait();
+                    showDialog = true;
+                }
+            }
+        } while (showDialog);
+    }
+
+    private void showEditAdultPatientDialog(AdultPatient patient) {
+    }
+
+    private void showEditOldPatientDialog(OldPatient patient) {
     }
 
 }
