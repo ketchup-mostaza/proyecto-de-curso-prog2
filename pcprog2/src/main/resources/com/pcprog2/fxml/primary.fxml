@@ -41,6 +41,7 @@
                   <TableColumn fx:id="columnType" text="%ui.table.type" />
                   <TableColumn fx:id="columnName" text="%ui.table.columnName" />
                   <TableColumn fx:id="columnIdNumber" text="%ui.table.columnIdNumber" />
+                  <TableColumn fx:id="columnSex" text="%ui.table.columnSex" />
                </columns>
             </TableView>
             <AnchorPane>

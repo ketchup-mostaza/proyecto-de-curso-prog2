@@ -1,6 +1,7 @@
 package com.pcprog2;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 
 public class EditAdultDialogController {
@@ -9,6 +10,10 @@ public class EditAdultDialogController {
     private TextField name;
     @FXML
     private TextField idNumber;
+    @FXML
+    private RadioButton sexFem;
+    @FXML
+    private RadioButton sexMasc;
 
     public TextField getName() {
         return name;
@@ -16,6 +21,14 @@ public class EditAdultDialogController {
 
     public TextField getIdNumber() {
         return idNumber;
+    }
+
+    public RadioButton getSexFem() {
+        return sexFem;
+    }
+
+    public RadioButton getSexMasc() {
+        return sexMasc;
     }
 
 }

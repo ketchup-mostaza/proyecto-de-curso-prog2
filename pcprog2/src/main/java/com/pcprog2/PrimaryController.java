@@ -10,6 +10,7 @@ import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
 import com.pcprog2.models.OldPatient;
 import com.pcprog2.models.Patient;
+import com.pcprog2.models.Sex;
 import com.pcprog2.models.misc.IntegrityException;
 
 import javafx.application.Platform;
@@ -40,14 +41,16 @@ public class PrimaryController implements Initializable {
     private TableColumn<Patient, String> columnName;
     @FXML
     private TableColumn<Patient, String> columnIdNumber;
+    @FXML
+    private TableColumn<Patient, String> columnSex;
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
+        var messages = App.getMessages();
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
             row.setOnMouseClicked(ev -> {
                 if (ev.getButton() == MouseButton.SECONDARY) {
-                    var messages = App.getMessages();
                     var menuEdit = new MenuItem(messages.getString("ui.table.contextMenu.edit"));
                     var patient = table.getItems().get(row.getIndex());
                     menuEdit.setOnAction(arg0 -> {
@@ -64,9 +67,7 @@ public class PrimaryController implements Initializable {
             });
             return row;
         });
-        columnType.setCellValueFactory(patient ->
-
-        {
+        columnType.setCellValueFactory(patient -> {
             String key;
             if (patient.getValue() instanceof ChildPatient) {
                 key = "ui.table.type.child";
@@ -79,6 +80,13 @@ public class PrimaryController implements Initializable {
         });
         columnName.setCellValueFactory(patient -> patient.getValue().getName().getProperty());
         columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumber().getProperty());
+        columnSex.setCellValueFactory(patient -> {
+            String key = switch (patient.getValue().getSex()) {
+                case Sex.FEM -> "ui.table.columnSex.fem";
+                case Sex.MASC -> "ui.table.columnSex.masc";
+            };
+            return new SimpleStringProperty(messages.getString(key));
+        });
     }
 
     @FXML
@@ -111,6 +119,14 @@ public class PrimaryController implements Initializable {
                     var type = controller.getChoiceBox().getValue();
                     var name = new Name(controller.getName().getText());
                     var idNumber = new IdNumber(controller.getIdNumber().getText());
+                    Sex sex;
+                    if (controller.getSexFem().isSelected()) {
+                        sex = Sex.FEM;
+                    } else if (controller.getSexMasc().isSelected()) {
+                        sex = Sex.MASC;
+                    } else {
+                        throw new IntegrityException(messages.getString("ui.dialogAddPatient.error.sexUnselected"));
+                    }
                     var items = table.getItems();
                     if (items.stream().anyMatch(p -> p.getName().equals(name))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
@@ -119,16 +135,16 @@ public class PrimaryController implements Initializable {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
                     if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
-                        items.add(new ChildPatient(name, idNumber));
+                        items.add(new ChildPatient(name, idNumber, sex));
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
-                        items.add(new AdultPatient(name, idNumber));
+                        items.add(new AdultPatient(name, idNumber, sex));
                     } else { // %ui.dialogAddPatient.old
-                        items.add(new OldPatient(name, idNumber));
+                        items.add(new OldPatient(name, idNumber, sex));
                     }
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogAddPatient.error.title"));
-                    alert.setContentText(e.getMessage() + ".");
+                    alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
                 }
@@ -153,16 +169,31 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_child_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditChildDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getName().getProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
+        var controllerName = controller.getName();
+        var controllerIdNumber = controller.getIdNumber();
+        var controllerSexFem = controller.getSexFem();
+        var controllerSexMasc = controller.getSexMasc();
+        controllerName.setText(patient.getName().getProperty().getValue());
+        controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
+        if (patient.getSex() == Sex.FEM) {
+            controllerSexFem.setSelected(true);
+        } else {
+            controllerSexMasc.setSelected(true);
+        }
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = new Name(controller.getName().getText());
-                    var idNumber = new IdNumber(controller.getIdNumber().getText());
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
+                    Sex sex;
+                    if (controllerSexFem.isSelected()) {
+                        sex = Sex.FEM;
+                    } else {
+                        sex = Sex.MASC;
+                    }
                     var items = table.getItems();
                     if (!patient.getName().equals(name)
                             && items.stream().anyMatch(p -> p.getName().equals(name))) {
@@ -174,10 +205,11 @@ public class PrimaryController implements Initializable {
                     }
                     patient.setName(name);
                     patient.setIdNumber(idNumber);
+                    patient.setSex(sex);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));
-                    alert.setContentText(e.getMessage() + ".");
+                    alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
                 }
@@ -192,16 +224,31 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_adult_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditAdultDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getName().getProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
+        var controllerName = controller.getName();
+        var controllerIdNumber = controller.getIdNumber();
+        var controllerSexFem = controller.getSexFem();
+        var controllerSexMasc = controller.getSexMasc();
+        controllerName.setText(patient.getName().getProperty().getValue());
+        controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
+        if (patient.getSex() == Sex.FEM) {
+            controllerSexFem.setSelected(true);
+        } else {
+            controllerSexMasc.setSelected(true);
+        }
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = new Name(controller.getName().getText());
-                    var idNumber = new IdNumber(controller.getIdNumber().getText());
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
+                    Sex sex;
+                    if (controllerSexFem.isSelected()) {
+                        sex = Sex.FEM;
+                    } else {
+                        sex = Sex.MASC;
+                    }
                     var items = table.getItems();
                     if (!patient.getName().equals(name)
                             && items.stream().anyMatch(p -> p.getName().equals(name))) {
@@ -213,10 +260,11 @@ public class PrimaryController implements Initializable {
                     }
                     patient.setName(name);
                     patient.setIdNumber(idNumber);
+                    patient.setSex(sex);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));
-                    alert.setContentText(e.getMessage() + ".");
+                    alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
                 }
@@ -231,16 +279,31 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_old_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditOldDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getName().getProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
+        var controllerName = controller.getName();
+        var controllerIdNumber = controller.getIdNumber();
+        var controllerSexFem = controller.getSexFem();
+        var controllerSexMasc = controller.getSexMasc();
+        controllerName.setText(patient.getName().getProperty().getValue());
+        controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
+        if (patient.getSex() == Sex.FEM) {
+            controllerSexFem.setSelected(true);
+        } else {
+            controllerSexMasc.setSelected(true);
+        }
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = new Name(controller.getName().getText());
-                    var idNumber = new IdNumber(controller.getIdNumber().getText());
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
+                    Sex sex;
+                    if (controllerSexFem.isSelected()) {
+                        sex = Sex.FEM;
+                    } else {
+                        sex = Sex.MASC;
+                    }
                     var items = table.getItems();
                     if (!patient.getName().equals(name)
                             && items.stream().anyMatch(p -> p.getName().equals(name))) {
@@ -252,10 +315,11 @@ public class PrimaryController implements Initializable {
                     }
                     patient.setName(name);
                     patient.setIdNumber(idNumber);
+                    patient.setSex(sex);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));
-                    alert.setContentText(e.getMessage() + ".");
+                    alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
                 }

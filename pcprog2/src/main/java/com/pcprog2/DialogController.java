@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 
 public class DialogController implements Initializable {
@@ -16,6 +17,10 @@ public class DialogController implements Initializable {
     private TextField name;
     @FXML
     private TextField idNumber;
+    @FXML
+    private RadioButton sexFem;
+    @FXML
+    private RadioButton sexMasc;
 
     public ChoiceBox<String> getChoiceBox() {
         return choiceBox;
@@ -27,6 +32,14 @@ public class DialogController implements Initializable {
 
     public TextField getIdNumber() {
         return idNumber;
+    }
+
+    public RadioButton getSexFem() {
+        return sexFem;
+    }
+
+    public RadioButton getSexMasc() {
+        return sexMasc;
     }
 
     @Override

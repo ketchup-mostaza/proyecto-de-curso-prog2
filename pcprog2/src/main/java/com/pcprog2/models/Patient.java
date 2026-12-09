@@ -6,10 +6,12 @@ public abstract class Patient {
 
     private Name name;
     private IdNumber idNumber;
+    private Sex sex;
 
-    protected Patient(Name name, IdNumber idNumber) throws IntegrityException {
+    protected Patient(Name name, IdNumber idNumber, Sex sex) throws IntegrityException {
         setName(name);
         setIdNumber(idNumber);
+        setSex(sex);
     }
 
     public Name getName() {
@@ -26,6 +28,14 @@ public abstract class Patient {
 
     public void setIdNumber(IdNumber idNumber) {
         this.idNumber = idNumber;
+    }
+
+    public Sex getSex() {
+        return sex;
+    }
+
+    public void setSex(Sex sex) {
+        this.sex = sex;
     }
 
 }
