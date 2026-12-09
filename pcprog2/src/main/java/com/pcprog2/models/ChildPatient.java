@@ -4,7 +4,7 @@ import com.pcprog2.models.misc.IntegrityException;
 
 public class ChildPatient extends Patient {
 
-    public ChildPatient(String name, String idNumber) throws IntegrityException {
+    public ChildPatient(Name name, IdNumber idNumber) throws IntegrityException {
         super(name, idNumber);
     }
 

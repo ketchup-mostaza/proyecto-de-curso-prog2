@@ -6,6 +6,8 @@ import java.util.ResourceBundle;
 
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.IdNumber;
+import com.pcprog2.models.Name;
 import com.pcprog2.models.OldPatient;
 import com.pcprog2.models.Patient;
 import com.pcprog2.models.misc.IntegrityException;
@@ -75,8 +77,8 @@ public class PrimaryController implements Initializable {
             }
             return new SimpleStringProperty(App.getMessages().getString(key));
         });
-        columnName.setCellValueFactory(patient -> patient.getValue().getNameProperty());
-        columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumberProperty());
+        columnName.setCellValueFactory(patient -> patient.getValue().getName().getProperty());
+        columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumber().getProperty());
     }
 
     @FXML
@@ -97,15 +99,15 @@ public class PrimaryController implements Initializable {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
-                var type = controller.getChoiceBox().getValue();
-                var name = controller.getName().getText();
-                var idNumber = controller.getIdNumber().getText();
                 try {
+                    var type = controller.getChoiceBox().getValue();
+                    var name = new Name(controller.getName().getText());
+                    var idNumber = new IdNumber(controller.getIdNumber().getText());
                     var items = table.getItems();
-                    if (items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                    if (items.stream().anyMatch(p -> p.getName().equals(name))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                    if (items.stream().anyMatch(p -> p.getIdNumber().equals(idNumber))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
                     if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
@@ -143,27 +145,27 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_child_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditChildDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getNameProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        controller.getName().setText(patient.getName().getProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
-                var name = controller.getName().getText();
-                var idNumber = controller.getIdNumber().getText();
                 try {
+                    var name = new Name(controller.getName().getText());
+                    var idNumber = new IdNumber(controller.getIdNumber().getText());
                     var items = table.getItems();
-                    if (!patient.getNameProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                    if (!patient.getName().equals(name)
+                            && items.stream().anyMatch(p -> p.getName().equals(name))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
-                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumber().equals(idNumber))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.setNameProperty(name);
-                    patient.setIdNumberProperty(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));
@@ -182,27 +184,27 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_adult_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditAdultDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getNameProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        controller.getName().setText(patient.getName().getProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
-                var name = controller.getName().getText();
-                var idNumber = controller.getIdNumber().getText();
                 try {
+                    var name = new Name(controller.getName().getText());
+                    var idNumber = new IdNumber(controller.getIdNumber().getText());
                     var items = table.getItems();
-                    if (!patient.getNameProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                    if (!patient.getName().equals(name)
+                            && items.stream().anyMatch(p -> p.getName().equals(name))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
-                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumber().equals(idNumber))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.setNameProperty(name);
-                    patient.setIdNumberProperty(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));
@@ -221,27 +223,27 @@ public class PrimaryController implements Initializable {
         var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/edit_old_dialog.fxml"), messages);
         dialog.setDialogPane(fxmlLoader.load());
         EditOldDialogController controller = fxmlLoader.getController();
-        controller.getName().setText(patient.getNameProperty().getValue());
-        controller.getIdNumber().setText(patient.getIdNumberProperty().getValue());
+        controller.getName().setText(patient.getName().getProperty().getValue());
+        controller.getIdNumber().setText(patient.getIdNumber().getProperty().getValue());
         boolean showDialog;
         do {
             showDialog = false;
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
-                var name = controller.getName().getText();
-                var idNumber = controller.getIdNumber().getText();
                 try {
+                    var name = new Name(controller.getName().getText());
+                    var idNumber = new IdNumber(controller.getIdNumber().getText());
                     var items = table.getItems();
-                    if (!patient.getNameProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getNameProperty().getValue().equals(name))) {
+                    if (!patient.getName().equals(name)
+                            && items.stream().anyMatch(p -> p.getName().equals(name))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumberProperty().getValue().equals(idNumber)
-                            && items.stream().anyMatch(p -> p.getIdNumberProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().equals(idNumber)
+                            && items.stream().anyMatch(p -> p.getIdNumber().equals(idNumber))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.setNameProperty(name);
-                    patient.setIdNumberProperty(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));
