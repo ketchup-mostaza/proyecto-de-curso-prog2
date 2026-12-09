@@ -11,6 +11,7 @@ import com.pcprog2.models.Patient;
 import com.pcprog2.models.misc.IntegrityException;
 
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -27,12 +28,25 @@ public class PrimaryController implements Initializable {
     @FXML
     private TableView<Patient> table;
     @FXML
+    private TableColumn<Patient, String> columnType;
+    @FXML
     private TableColumn<Patient, String> columnName;
     @FXML
     private TableColumn<Patient, String> columnIdNumber;
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
+        columnType.setCellValueFactory(patient -> {
+            String key;
+            if (patient.getValue() instanceof ChildPatient) {
+                key = "ui.table.type.child";
+            } else if (patient.getValue() instanceof AdultPatient) {
+                key = "ui.table.type.adult";
+            } else { // patient.getValue() instanceof OldPatient
+                key = "ui.table.type.old";
+            }
+            return new SimpleStringProperty(App.getMessages().getString(key));
+        });
         columnName.setCellValueFactory(patient -> patient.getValue().getNameProperty());
         columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumberProperty());
     }
