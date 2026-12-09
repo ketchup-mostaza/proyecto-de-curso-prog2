@@ -82,6 +82,14 @@ public class PrimaryController implements Initializable {
     }
 
     @FXML
+    private void importData() {
+    }
+
+    @FXML
+    private void exportData() {
+    }
+
+    @FXML
     private void exitApp() {
         Platform.exit();
     }

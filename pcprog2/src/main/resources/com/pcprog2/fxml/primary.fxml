@@ -17,8 +17,8 @@
    <children>
       <MenuBar>
          <Menu text="%ui.menuBar.file">
-            <MenuItem text="%ui.menuBar.file.importData" />
-            <MenuItem text="%ui.menuBar.file.exportData" />
+            <MenuItem text="%ui.menuBar.file.importData" onAction="#importData" />
+            <MenuItem text="%ui.menuBar.file.exportData" onAction="#exportData" />
             <MenuItem text="%ui.menuBar.file.exit" onAction="#exitApp" />
          </Menu>
          <Menu text="%ui.menuBar.patients">
