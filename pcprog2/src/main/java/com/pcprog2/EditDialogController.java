@@ -1,21 +1,29 @@
 package com.pcprog2;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
 
 import com.pcprog2.models.misc.IntegrityException;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.input.MouseButton;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 
-public class EditDialogController {
+public class EditDialogController implements Initializable {
 
     @FXML
     private TextField name;
@@ -52,6 +60,22 @@ public class EditDialogController {
 
     public ListView<Integer> getResults() {
         return results;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle bundle) {
+        results.setCellFactory(list -> {
+            var cell = new ListCell<Integer>();
+            cell.setOnMouseClicked(ev -> {
+                if (ev.getButton() == MouseButton.SECONDARY) {
+                    var menuDelete = new MenuItem(bundle.getString("ui.dialog.results.contextMenu.delete"));
+                    menuDelete.setOnAction(arg0 -> list.getItems().remove(cell.getIndex()));
+                    var contextMenu = new ContextMenu(menuDelete);
+                    contextMenu.show((Node) ev.getSource(), ev.getScreenX(), ev.getScreenY());
+                }
+            });
+            return cell;
+        });
     }
 
     @FXML

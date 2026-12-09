@@ -49,21 +49,19 @@ public class PrimaryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
-        var messages = App.getMessages();
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
             row.setOnMouseClicked(ev -> {
                 if (ev.getButton() == MouseButton.SECONDARY) {
-                    var menuEdit = new MenuItem(messages.getString("ui.table.contextMenu.edit"));
+                    var menuEdit = new MenuItem(bundle.getString("ui.table.contextMenu.edit"));
                     var patient = table.getItems().get(row.getIndex());
                     menuEdit.setOnAction(arg0 -> {
                         try {
                             showEditPatientDialog(patient);
                         } catch (IOException e) {
-                            System.out.println(e.getMessage());
                         }
                     });
-                    var menuDelete = new MenuItem(messages.getString("ui.table.contextMenu.delete"));
+                    var menuDelete = new MenuItem(bundle.getString("ui.table.contextMenu.delete"));
                     menuDelete.setOnAction(arg0 -> table.getItems().remove(patient));
                     var contextMenu = new ContextMenu(menuEdit, menuDelete);
                     contextMenu.show((Node) ev.getSource(), ev.getScreenX(), ev.getScreenY());

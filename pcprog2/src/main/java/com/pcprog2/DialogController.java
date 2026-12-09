@@ -11,10 +11,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
@@ -73,6 +78,18 @@ public class DialogController implements Initializable {
         };
         choiceBox.setValue(choices[0]);
         choiceBox.getItems().setAll(choices);
+        results.setCellFactory(list -> {
+            var cell = new ListCell<Integer>();
+            cell.setOnMouseClicked(ev -> {
+                if (ev.getButton() == MouseButton.SECONDARY) {
+                    var menuDelete = new MenuItem(bundle.getString("ui.dialog.results.contextMenu.delete"));
+                    menuDelete.setOnAction(arg0 -> list.getItems().remove(cell.getIndex()));
+                    var contextMenu = new ContextMenu(menuDelete);
+                    contextMenu.show((Node) ev.getSource(), ev.getScreenX(), ev.getScreenY());
+                }
+            });
+            return cell;
+        });
     }
 
     @FXML
