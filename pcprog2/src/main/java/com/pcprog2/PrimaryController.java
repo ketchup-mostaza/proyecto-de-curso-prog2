@@ -15,13 +15,18 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.input.MouseButton;
 
 public class PrimaryController implements Initializable {
 
@@ -36,7 +41,25 @@ public class PrimaryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
-        columnType.setCellValueFactory(patient -> {
+        table.setRowFactory(table -> {
+            var row = new TableRow<Patient>();
+            row.setOnMouseClicked(ev -> {
+                if (ev.getButton() == MouseButton.SECONDARY) {
+                    var messages = App.getMessages();
+                    var menuEdit = new MenuItem(messages.getString("ui.table.contextMenu.edit"));
+                    var patient = table.getItems().get(row.getIndex());
+                    menuEdit.setOnAction(arg0 -> showEditPatientDialog(patient));
+                    var menuDelete = new MenuItem(messages.getString("ui.table.contextMenu.delete"));
+                    menuDelete.setOnAction(arg0 -> table.getItems().remove(patient));
+                    var contextMenu = new ContextMenu(menuEdit, menuDelete);
+                    contextMenu.show((Node) ev.getSource(), ev.getScreenX(), ev.getScreenY());
+                }
+            });
+            return row;
+        });
+        columnType.setCellValueFactory(patient ->
+
+        {
             String key;
             if (patient.getValue() instanceof ChildPatient) {
                 key = "ui.table.type.child";
@@ -96,6 +119,9 @@ public class PrimaryController implements Initializable {
                 }
             }
         } while (showDialog);
+    }
+
+    private void showEditPatientDialog(Patient patient) {
     }
 
 }
