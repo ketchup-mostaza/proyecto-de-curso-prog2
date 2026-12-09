@@ -17,7 +17,7 @@
             <children>
                 <Spinner fx:id="result">
                     <valueFactory>
-                        <SpinnerValueFactory.IntegerSpinnerValueFactory min="0" max="0" />
+                        <SpinnerValueFactory.IntegerSpinnerValueFactory min="0" max="100" />
                     </valueFactory>
                 </Spinner>
             </children>
