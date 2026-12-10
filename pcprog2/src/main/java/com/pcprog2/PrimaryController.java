@@ -290,8 +290,9 @@ public class PrimaryController implements Initializable {
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
                         var isInProgram = controller.getAdultIsInProgram().isSelected();
                         var smokes = controller.getAdultSmokes().isSelected();
-                        items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address, results, isInProgram,
-                                smokes));
+                        var patient = new AdultPatient(name, idNumber, new Sex(sexKind), address, results, isInProgram,
+                                smokes);
+                        items.add(patient);
                     } else { // %ui.dialogAddPatient.old
                         var livesAlone = controller.getOldLivesAlone().isSelected();
                         var controllerMainDisease = controller.getOldMainDisease().getValue();
@@ -310,8 +311,9 @@ public class PrimaryController implements Initializable {
                         } else {
                             chronicDisease = ChronicDisease.OTHER;
                         }
-                        items.add(new OldPatient(name, idNumber, new Sex(sexKind), address, results, livesAlone,
-                                chronicDisease));
+                        var patient = new OldPatient(name, idNumber, new Sex(sexKind), address, results, livesAlone,
+                                chronicDisease);
+                        items.add(patient);
                     }
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
@@ -322,6 +324,19 @@ public class PrimaryController implements Initializable {
                 }
             }
         } while (showDialog);
+    }
+
+    @FXML
+    private void showAverageChildAge() {
+        var messages = App.getMessages();
+        var alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle(messages.getString("ui.showAverageChildAge.title"));
+        var patients = App.getPatients();
+        int averageAge = patients.stream().filter(p -> p instanceof ChildPatient)
+                .map(p -> ((ChildPatient) p).getIdNumber().getAge().getYears()).reduce((a, b) -> a + b)
+                .map(p -> p / patients.size()).orElse(0);
+        alert.setContentText(messages.getString("ui.showAverageChildAge.fmt").formatted(averageAge));
+        alert.showAndWait();
     }
 
     private void showEditPatientDialog(Patient patient) throws IOException {

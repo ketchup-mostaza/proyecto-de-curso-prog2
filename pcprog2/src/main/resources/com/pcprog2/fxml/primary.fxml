@@ -35,6 +35,7 @@
          </Menu>
          <Menu text="%ui.menuBar.patients">
             <MenuItem text="%ui.menuBar.patients.add" onAction="#showAddPatientDialog" />
+            <MenuItem text="%ui.menuBar.patients.averageChildAge" onAction="#showAverageChildAge" />
          </Menu>
       </MenuBar>
       <VBox spacing="10.0">
