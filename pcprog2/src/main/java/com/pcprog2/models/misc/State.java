@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.pcprog2.App;
 import com.pcprog2.models.Address;
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
@@ -17,45 +18,75 @@ import com.pcprog2.models.Sex.SexKind;
 
 public class State implements Serializable {
 
-    public abstract class PatientState {
+    public abstract class PatientState implements Serializable {
 
         private String name;
         private String idNumber;
-        private Sex.SexKind sexKind;
+        private SexKind sexKind;
         private String address;
         private List<Integer> results;
 
+        protected PatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+            setName(name);
+            setIdNumber(idNumber);
+            setSexKind(sexKind);
+            setAddress(address);
+            setResults(results);
+        }
+
         protected PatientState(Patient patient) {
-            this.name = patient.getName().getProperty().getValue();
-            this.idNumber = patient.getIdNumber().getProperty().getValue();
-            this.sexKind = patient.getSex().getKind();
-            this.address = patient.getAddress().getProperty().getValue();
-            this.results = patient.getResults().getList();
+            this(patient.getName().getProperty().getValue(), patient.getIdNumber().getProperty().getValue(),
+                    patient.getSex().getKind(), patient.getAddress().getProperty().getValue(),
+                    List.copyOf(patient.getResults().getList()));
         }
 
         public String getName() {
             return name;
         }
 
+        public void setName(String name) {
+            this.name = name;
+        }
+
         public String getIdNumber() {
             return idNumber;
+        }
+
+        public void setIdNumber(String idNumber) {
+            this.idNumber = idNumber;
         }
 
         public SexKind getSexKind() {
             return sexKind;
         }
 
+        public void setSexKind(SexKind sexKind) {
+            this.sexKind = sexKind;
+        }
+
         public String getAddress() {
             return address;
+        }
+
+        public void setAddress(String address) {
+            this.address = address;
         }
 
         public List<Integer> getResults() {
             return results;
         }
 
+        public void setResults(List<Integer> results) {
+            this.results = results;
+        }
+
     }
 
-    public class ChildPatientState extends PatientState implements Serializable {
+    public class ChildPatientState extends PatientState {
+
+        public ChildPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+            super(name, idNumber, sexKind, address, results);
+        }
 
         public ChildPatientState(ChildPatient patient) {
             super(patient);
@@ -73,7 +104,11 @@ public class State implements Serializable {
 
     }
 
-    public class AdultPatientState extends PatientState implements Serializable {
+    public class AdultPatientState extends PatientState {
+
+        public AdultPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+            super(name, idNumber, sexKind, address, results);
+        }
 
         public AdultPatientState(AdultPatient patient) {
             super(patient);
@@ -91,7 +126,11 @@ public class State implements Serializable {
 
     }
 
-    public class OldPatientState extends PatientState implements Serializable {
+    public class OldPatientState extends PatientState {
+
+        public OldPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+            super(name, idNumber, sexKind, address, results);
+        }
 
         public OldPatientState(OldPatient patient) {
             super(patient);
@@ -135,6 +174,14 @@ public class State implements Serializable {
                 patient = ((AdultPatientState) s).toAdultPatient();
             } else { // s instanceof OldPatientState
                 patient = ((OldPatientState) s).toOldPatient();
+            }
+            if (list.stream().anyMatch(
+                    p -> p.getName().getProperty().getValue().equals(patient.getName().getProperty().getValue()))) {
+                throw new IntegrityException(App.getMessages().getString("models.table.nameExistsError"));
+            }
+            if (list.stream().anyMatch(p -> p.getIdNumber().getProperty().getValue()
+                    .equals(patient.getIdNumber().getProperty().getValue()))) {
+                throw new IntegrityException(App.getMessages().getString("models.table.idNumberExistsError"));
             }
             list.add(patient);
         }

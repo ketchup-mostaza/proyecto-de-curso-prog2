@@ -1,7 +1,9 @@
 package com.pcprog2;
 
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.URL;
 import java.util.Locale;
@@ -22,7 +24,6 @@ import com.pcprog2.models.misc.State;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -36,7 +37,6 @@ import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.input.MouseButton;
@@ -69,7 +69,7 @@ public class PrimaryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
-        table.setItems(FXCollections.observableList(App.getPatients()));
+        table.setItems(App.getPatients());
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
             row.setOnMouseClicked(ev -> {
@@ -109,6 +109,37 @@ public class PrimaryController implements Initializable {
 
     @FXML
     private void importData() {
+        var fileChooser = new FileChooser();
+        var selectedFile = fileChooser.showOpenDialog(App.getScene().getWindow());
+        if (selectedFile != null) {
+            try {
+                var fileInputStream = new FileInputStream(selectedFile);
+                var objectInputStream = new ObjectInputStream(fileInputStream);
+                var state = (State) objectInputStream.readObject();
+                objectInputStream.close();
+                fileInputStream.close();
+                var patients = state.toPatientsList();
+                App.getPatients().setAll(patients);
+            } catch (IOException e) {
+                var alert = new Alert(AlertType.ERROR);
+                var messages = App.getMessages();
+                alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setContentText(messages.getString("ui.importData.error.info") + " " + e.getMessage());
+                alert.showAndWait();
+            } catch (ClassNotFoundException e) {
+                var alert = new Alert(AlertType.ERROR);
+                var messages = App.getMessages();
+                alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setContentText(messages.getString("ui.importData.error.info") + " " + e.getMessage());
+                alert.showAndWait();
+            } catch (IntegrityException e) {
+                var alert = new Alert(AlertType.ERROR);
+                var messages = App.getMessages();
+                alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setContentText(messages.getString("ui.importData.error.load.info") + " " + e.getMessage());
+                alert.showAndWait();
+            }
+        }
     }
 
     @FXML
@@ -128,6 +159,7 @@ public class PrimaryController implements Initializable {
                 var messages = App.getMessages();
                 alert.setTitle(messages.getString("ui.exportData.error.title"));
                 alert.setContentText(messages.getString("ui.exportData.error.info") + " " + e.getMessage());
+                alert.showAndWait();
             }
         }
     }

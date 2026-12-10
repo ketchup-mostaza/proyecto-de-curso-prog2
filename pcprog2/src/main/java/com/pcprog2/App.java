@@ -1,14 +1,14 @@
 package com.pcprog2;
 
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -21,7 +21,7 @@ public class App extends Application {
 
     private static ResourceBundle messages;
     private static Scene scene;
-    private static List<Patient> patients;
+    private static ObservableList<Patient> patients;
 
     public static ResourceBundle getMessages() {
         return messages;
@@ -31,14 +31,14 @@ public class App extends Application {
         return scene;
     }
 
-    public static List<Patient> getPatients() {
+    public static ObservableList<Patient> getPatients() {
         return patients;
     }
 
     @Override
     public void start(Stage stage) throws IOException {
         Locale.setDefault(Locale.ENGLISH);
-        patients = new ArrayList<>();
+        patients = FXCollections.observableArrayList();
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", Locale.forLanguageTag("es"));
         scene = new Scene(loadFXML("primary"), DEFAULT_WIDTH, DEFAULT_HEIGHT);
         stage.setScene(scene);
