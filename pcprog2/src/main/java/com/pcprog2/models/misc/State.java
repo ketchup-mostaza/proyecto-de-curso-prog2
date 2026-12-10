@@ -98,6 +98,8 @@ public class State implements Serializable {
 
         public ChildPatientState(ChildPatient patient) {
             super(patient);
+            setClinicNumber(patient.getClinicNumber().getValue());
+            setIsVaxxed(patient.getIsVaxxed());
         }
 
         public int getClinicNumber() {
