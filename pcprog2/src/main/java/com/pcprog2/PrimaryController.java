@@ -6,6 +6,9 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.URL;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -26,6 +29,8 @@ import com.pcprog2.models.misc.State;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -60,6 +65,11 @@ public class PrimaryController implements Initializable {
     private TableColumn<Patient, String> columnIdNumber;
     @FXML
     private TableColumn<Patient, String> columnSex;
+    @FXML
+    private TableColumn<Patient, String> columnRank;
+
+    private static List<Patient> ranking;
+    private HashMap<Patient, StringProperty> rankProperties;
 
     public RadioMenuItem getLanguageSpanish() {
         return languageSpanish;
@@ -71,6 +81,34 @@ public class PrimaryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
+        rankProperties = new HashMap<>();
+        App.getPatients().addListener(new ListChangeListener<Patient>() {
+
+            @Override
+            public void onChanged(Change<? extends Patient> arg0) {
+                while (arg0.next()) {
+                    if (arg0.wasAdded()) {
+                        for (var patient : arg0.getAddedSubList()) {
+                            patient.getResults().getList().addListener(new ListChangeListener<Integer>() {
+
+                                @Override
+                                public void onChanged(Change<? extends Integer> arg0) {
+                                    calculateRanking();
+                                }
+
+                            });
+                            rankProperties.put(patient, new SimpleStringProperty());
+                        }
+                    } else if (arg0.wasRemoved()) {
+                        for (var patient : arg0.getRemoved()) {
+                            rankProperties.remove(patient);
+                        }
+                    }
+                }
+                calculateRanking();
+            }
+
+        });
         table.setItems(App.getPatients());
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
@@ -107,6 +145,27 @@ public class PrimaryController implements Initializable {
         columnName.setCellValueFactory(patient -> patient.getValue().getName().getProperty());
         columnIdNumber.setCellValueFactory(patient -> patient.getValue().getIdNumber().getProperty());
         columnSex.setCellValueFactory(patient -> patient.getValue().getSex().getProperty());
+        columnRank.setCellValueFactory(patient -> rankProperties.get(patient.getValue()));
+    }
+
+    private void calculateRanking() {
+        ranking = App.getPatients().stream().sorted(new Comparator<Patient>() {
+
+            @Override
+            public int compare(Patient o1, Patient o2) {
+                var avg1 = o1.getResults().getAverage();
+                var avg2 = o2.getResults().getAverage();
+                if (avg1 < avg2) {
+                    return 1;
+                } else if (avg1 > avg2) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            }
+
+        }).toList();
+        rankProperties.forEach((patient, property) -> property.setValue(ranking.indexOf(patient) + 1 + ""));
     }
 
     @FXML
@@ -225,8 +284,9 @@ public class PrimaryController implements Initializable {
                                     messages.getString("models.patient.child.invalidClinicNumberError"));
                         }
                         var isVaxxed = controller.getChildIsVaxxed().isSelected();
-                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results,
-                                new ClinicNumber(clinicNumber), isVaxxed));
+                        var patient = new ChildPatient(name, idNumber, new Sex(sexKind), address, results,
+                                new ClinicNumber(clinicNumber), isVaxxed);
+                        items.add(patient);
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
                         var isInProgram = controller.getAdultIsInProgram().isSelected();
                         var smokes = controller.getAdultSmokes().isSelected();

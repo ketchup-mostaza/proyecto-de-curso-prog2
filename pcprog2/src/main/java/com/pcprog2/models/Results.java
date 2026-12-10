@@ -21,6 +21,16 @@ public class Results {
         return new ReadOnlyListWrapper<>(list);
     }
 
+    public double getAverage() {
+        double result;
+        if (list.isEmpty()) {
+            result = 0;
+        } else {
+            result = list.stream().reduce((a, b) -> a + b).get() / list.size();
+        }
+        return result;
+    }
+
     public void setAll(Results results) {
         list.setAll(results.getList());
     }

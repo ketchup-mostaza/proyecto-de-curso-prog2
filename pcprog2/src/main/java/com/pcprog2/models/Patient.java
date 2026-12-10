@@ -55,4 +55,10 @@ public abstract class Patient {
         this.results.setAll(results);
     }
 
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Patient
+                && idNumber.getProperty().getValue().equals(((Patient) o).getIdNumber().getProperty().getValue());
+    }
+
 }

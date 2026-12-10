@@ -53,6 +53,7 @@
                   <TableColumn fx:id="columnName" text="%ui.table.columnName" />
                   <TableColumn fx:id="columnIdNumber" text="%ui.table.columnIdNumber" />
                   <TableColumn fx:id="columnSex" text="%ui.table.columnSex" />
+                  <TableColumn fx:id="columnRank" text="%ui.table.columnRank" />
                </columns>
             </TableView>
             <AnchorPane>
