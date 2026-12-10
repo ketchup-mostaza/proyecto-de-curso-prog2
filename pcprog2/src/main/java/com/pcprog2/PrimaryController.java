@@ -380,6 +380,19 @@ public class PrimaryController implements Initializable {
 
     @FXML
     private void showOldInfo() throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.showOldInfo.title"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/old_info_dialog.fxml"),
+                messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        List<OldPatient> patients = App.getPatients().stream()
+                .filter(p -> p instanceof OldPatient && ((OldPatient) p).getLivesAlone()).map(p -> (OldPatient) p)
+                .toList();
+        OldInfoDialogController controller = fxmlLoader.getController();
+        controller.getNumber().setText(messages.getString("ui.showOldInfo.number.fmt").formatted(patients.size()));
+        controller.getTable().getItems().setAll(patients);
+        dialog.showAndWait();
     }
 
     private void showEditPatientDialog(Patient patient) throws IOException {
@@ -571,13 +584,13 @@ public class PrimaryController implements Initializable {
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
         controllerResults.addAll(patient.getResults().getList());
         controllerLivesAlone.setSelected(patient.getLivesAlone());
-        String key = switch (patient.getChronicDisease()) {
+        var key = switch (patient.getChronicDisease()) {
             case ChronicDisease.NONE -> "ui.dialog.diseases.none";
             case ChronicDisease.HYPERTENSION -> "ui.dialog.diseases.hypertension";
             case ChronicDisease.DIABETES -> "ui.dialog.diseases.diabetes";
             case ChronicDisease.ASTHMA -> "ui.dialog.diseases.asthma";
             case ChronicDisease.HEART_DISEASE -> "ui.dialog.diseases.heart";
-            case ChronicDisease.OTHER -> "ui.dialog.diseases.other";
+            default -> "ui.dialog.diseases.other";
         };
         controllerMainDisease.setValue(messages.getString(key));
         boolean showDialog;
