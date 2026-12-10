@@ -185,18 +185,21 @@ public class PrimaryController implements Initializable {
                 var alert = new Alert(AlertType.ERROR);
                 var messages = App.getMessages();
                 alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setHeaderText(messages.getString("ui.importData.error.header"));
                 alert.setContentText(messages.getString("ui.importData.error.info") + " " + e.getMessage());
                 alert.showAndWait();
             } catch (ClassNotFoundException e) {
                 var alert = new Alert(AlertType.ERROR);
                 var messages = App.getMessages();
                 alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setHeaderText(messages.getString("ui.importData.error.header"));
                 alert.setContentText(messages.getString("ui.importData.error.info") + " " + e.getMessage());
                 alert.showAndWait();
             } catch (IntegrityException e) {
                 var alert = new Alert(AlertType.ERROR);
                 var messages = App.getMessages();
                 alert.setTitle(messages.getString("ui.importData.error.title"));
+                alert.setHeaderText(messages.getString("ui.importData.error.header"));
                 alert.setContentText(messages.getString("ui.importData.error.load.info") + " " + e.getMessage());
                 alert.showAndWait();
             }
@@ -219,6 +222,7 @@ public class PrimaryController implements Initializable {
                 var alert = new Alert(AlertType.ERROR);
                 var messages = App.getMessages();
                 alert.setTitle(messages.getString("ui.exportData.error.title"));
+                alert.setHeaderText(messages.getString("ui.exportData.error.header"));
                 alert.setContentText(messages.getString("ui.exportData.error.info") + " " + e.getMessage());
                 alert.showAndWait();
             }
@@ -318,6 +322,7 @@ public class PrimaryController implements Initializable {
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogAddPatient.error.title"));
+                    alert.setHeaderText(messages.getString("ui.dialogAddPatient.error.header"));
                     alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
@@ -331,6 +336,7 @@ public class PrimaryController implements Initializable {
         var messages = App.getMessages();
         var alert = new Alert(AlertType.INFORMATION);
         alert.setTitle(messages.getString("ui.showAverageChildAge.title"));
+        alert.setHeaderText(messages.getString("ui.showAverageChildAge.header"));
         var patients = App.getPatients().stream().filter(p -> p instanceof ChildPatient).toList();
         var averageAge = patients.stream().map(p -> ((ChildPatient) p).getIdNumber().getAge().getYears())
                 .reduce((a, b) -> a + b).map(p -> p / patients.size()).orElse(0);
@@ -343,6 +349,7 @@ public class PrimaryController implements Initializable {
         var messages = App.getMessages();
         var alert = new Alert(AlertType.INFORMATION);
         alert.setTitle(messages.getString("ui.showAverageAdultResults.title"));
+        alert.setHeaderText(messages.getString("ui.showAverageAdultResults.header"));
         var patients = App.getPatients().stream()
                 .filter(p -> p instanceof AdultPatient && ((AdultPatient) p).getIsInProgram()).toList();
         var averageResults = patients.stream().map(p -> ((AdultPatient) p).getResults().getAverage())
@@ -433,6 +440,7 @@ public class PrimaryController implements Initializable {
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));
+                    alert.setHeaderText(messages.getString("ui.dialogEditChildPatient.error.header"));
                     alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
@@ -505,6 +513,7 @@ public class PrimaryController implements Initializable {
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));
+                    alert.setHeaderText(messages.getString("ui.dialogEditAdultPatient.error.header"));
                     alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
@@ -600,6 +609,7 @@ public class PrimaryController implements Initializable {
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));
+                    alert.setHeaderText(messages.getString("ui.dialogEditOldPatient.error.header"));
                     alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;

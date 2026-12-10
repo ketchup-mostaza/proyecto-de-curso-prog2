@@ -229,6 +229,7 @@ public class DialogController implements Initializable {
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogAddResult.error.title"));
+                    alert.setHeaderText(messages.getString("ui.dialogAddResult.error.header"));
                     alert.setContentText(e.getMessage());
                     alert.showAndWait();
                     showDialog = true;
