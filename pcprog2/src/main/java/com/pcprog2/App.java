@@ -7,8 +7,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+
+import com.pcprog2.models.Patient;
 
 public class App extends Application {
 
@@ -17,14 +21,20 @@ public class App extends Application {
 
     private static ResourceBundle messages;
     private static Scene scene;
+    private static List<Patient> patients;
 
     public static ResourceBundle getMessages() {
         return messages;
     }
 
+    public static List<Patient> getPatients() {
+        return patients;
+    }
+
     @Override
     public void start(Stage stage) throws IOException {
         Locale.setDefault(Locale.ENGLISH);
+        patients = new ArrayList<>();
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", Locale.forLanguageTag("es"));
         scene = new Scene(loadFXML("primary"), DEFAULT_WIDTH, DEFAULT_HEIGHT);
         stage.setScene(scene);

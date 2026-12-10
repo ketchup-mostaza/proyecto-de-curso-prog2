@@ -19,6 +19,7 @@ import com.pcprog2.models.misc.IntegrityException;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -64,6 +65,7 @@ public class PrimaryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
+        table.setItems(FXCollections.observableList(App.getPatients()));
         table.setRowFactory(table -> {
             var row = new TableRow<Patient>();
             row.setOnMouseClicked(ev -> {

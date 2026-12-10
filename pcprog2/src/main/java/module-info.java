@@ -6,4 +6,5 @@ module com.pcprog2 {
     opens com.pcprog2 to javafx.fxml;
 
     exports com.pcprog2;
+    exports com.pcprog2.models;
 }
