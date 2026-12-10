@@ -187,6 +187,12 @@ public class State implements Serializable {
             setChronicDisease(chronicDisease);
         }
 
+        public OldPatientState(OldPatient patient) {
+            super(patient);
+            setLivesAlone(patient.getLivesAlone());
+            setChronicDisease(patient.getChronicDisease());
+        }
+
         public boolean getLivesAlone() {
             return livesAlone;
         }
@@ -201,10 +207,6 @@ public class State implements Serializable {
 
         public void setChronicDisease(ChronicDisease chronicDisease) {
             this.chronicDisease = chronicDisease;
-        }
-
-        public OldPatientState(OldPatient patient) {
-            super(patient);
         }
 
         public OldPatient toOldPatient() throws IntegrityException {
