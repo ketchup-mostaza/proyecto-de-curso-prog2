@@ -12,6 +12,7 @@ import java.util.ResourceBundle;
 import com.pcprog2.models.Address;
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.ChronicDisease;
 import com.pcprog2.models.ClinicNumber;
 import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
@@ -232,7 +233,25 @@ public class PrimaryController implements Initializable {
                         items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address, results, isInProgram,
                                 smokes));
                     } else { // %ui.dialogAddPatient.old
-                        items.add(new OldPatient(name, idNumber, new Sex(sexKind), address, results));
+                        var livesAlone = controller.getOldLivesAlone().isSelected();
+                        var controllerMainDisease = controller.getOldMainDisease().getValue();
+                        ChronicDisease chronicDisease;
+                        if (controllerMainDisease.equals(messages.getString("ui.dialog.diseases.none"))) {
+                            chronicDisease = ChronicDisease.NONE;
+                        } else if (controllerMainDisease
+                                .equals(messages.getString("ui.dialog.diseases.hypertension"))) {
+                            chronicDisease = ChronicDisease.HYPERTENSION;
+                        } else if (controllerMainDisease.equals(messages.getString("ui.dialog.diseases.diabetes"))) {
+                            chronicDisease = ChronicDisease.DIABETES;
+                        } else if (controllerMainDisease.equals(messages.getString("ui.dialog.diseases.asthma"))) {
+                            chronicDisease = ChronicDisease.ASTHMA;
+                        } else if (controllerMainDisease.equals(messages.getString("ui.dialog.diseases.heart"))) {
+                            chronicDisease = ChronicDisease.HEART_DISEASE;
+                        } else {
+                            chronicDisease = ChronicDisease.OTHER;
+                        }
+                        items.add(new OldPatient(name, idNumber, new Sex(sexKind), address, results, livesAlone,
+                                chronicDisease));
                     }
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
@@ -420,6 +439,8 @@ public class PrimaryController implements Initializable {
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
         var controllerResults = controller.getResults().getItems();
+        var controllerLivesAlone = controller.getLivesAlone();
+        var controllerMainDisease = controller.getMainDisease();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -429,6 +450,16 @@ public class PrimaryController implements Initializable {
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
         controllerResults.addAll(patient.getResults().getList());
+        controllerLivesAlone.setSelected(patient.getLivesAlone());
+        String key = switch (patient.getChronicDisease()) {
+            case ChronicDisease.NONE -> "ui.dialog.diseases.none";
+            case ChronicDisease.HYPERTENSION -> "ui.dialog.diseases.hypertension";
+            case ChronicDisease.DIABETES -> "ui.dialog.diseases.diabetes";
+            case ChronicDisease.ASTHMA -> "ui.dialog.diseases.asthma";
+            case ChronicDisease.HEART_DISEASE -> "ui.dialog.diseases.heart";
+            case ChronicDisease.OTHER -> "ui.dialog.diseases.other";
+        };
+        controllerMainDisease.setValue(messages.getString(key));
         boolean showDialog;
         do {
             showDialog = false;
@@ -446,6 +477,21 @@ public class PrimaryController implements Initializable {
                     var address = new Address(controllerAddress.getText());
                     var results = new Results();
                     results.setAll(controllerResults);
+                    ChronicDisease chronicDisease;
+                    var mainDisease = controllerMainDisease.getValue();
+                    if (mainDisease.equals(messages.getString("ui.dialog.diseases.none"))) {
+                        chronicDisease = ChronicDisease.NONE;
+                    } else if (mainDisease.equals(messages.getString("ui.dialog.diseases.hypertension"))) {
+                        chronicDisease = ChronicDisease.HYPERTENSION;
+                    } else if (mainDisease.equals(messages.getString("ui.dialog.diseases.diabetes"))) {
+                        chronicDisease = ChronicDisease.DIABETES;
+                    } else if (mainDisease.equals(messages.getString("ui.dialog.diseases.asthma"))) {
+                        chronicDisease = ChronicDisease.ASTHMA;
+                    } else if (mainDisease.equals(messages.getString("ui.dialog.diseases.heart"))) {
+                        chronicDisease = ChronicDisease.HEART_DISEASE;
+                    } else {
+                        chronicDisease = ChronicDisease.OTHER;
+                    }
                     var items = table.getItems();
                     if (!patient.getName().getProperty().getValue().equals(name.getProperty().getValue())
                             && items.stream().anyMatch(
@@ -462,6 +508,8 @@ public class PrimaryController implements Initializable {
                     patient.getSex().setKind(sexKind);
                     patient.setAddress(address);
                     patient.setResults(results);
+                    patient.setLivesAlone(controllerLivesAlone.isSelected());
+                    patient.setChronicDisease(chronicDisease);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));

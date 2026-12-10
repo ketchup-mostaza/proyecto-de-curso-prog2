@@ -103,6 +103,14 @@ public class DialogController implements Initializable {
         return adultSmokes;
     }
 
+    public CheckBox getOldLivesAlone() {
+        return oldLivesAlone;
+    }
+
+    public ChoiceBox<String> getOldMainDisease() {
+        return oldMainDisease;
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
         variableNodes = new ArrayList<>();

@@ -8,6 +8,7 @@ import com.pcprog2.App;
 import com.pcprog2.models.Address;
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.ChronicDisease;
 import com.pcprog2.models.ClinicNumber;
 import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
@@ -176,8 +177,30 @@ public class State implements Serializable {
 
     public class OldPatientState extends PatientState {
 
-        public OldPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+        private boolean livesAlone;
+        private ChronicDisease chronicDisease;
+
+        public OldPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results,
+                boolean livesAlone, ChronicDisease chronicDisease) {
             super(name, idNumber, sexKind, address, results);
+            setLivesAlone(livesAlone);
+            setChronicDisease(chronicDisease);
+        }
+
+        public boolean getLivesAlone() {
+            return livesAlone;
+        }
+
+        public void setLivesAlone(boolean livesAlone) {
+            this.livesAlone = livesAlone;
+        }
+
+        public ChronicDisease getChronicDisease() {
+            return chronicDisease;
+        }
+
+        public void setChronicDisease(ChronicDisease chronicDisease) {
+            this.chronicDisease = chronicDisease;
         }
 
         public OldPatientState(OldPatient patient) {
@@ -191,7 +214,7 @@ public class State implements Serializable {
             var address = new Address(getAddress());
             var results = new Results();
             results.setAll(getResults());
-            return new OldPatient(name, idNumber, sex, address, results);
+            return new OldPatient(name, idNumber, sex, address, results, livesAlone, chronicDisease);
         }
 
     }
