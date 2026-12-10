@@ -87,6 +87,14 @@ public class DialogController implements Initializable {
         return results;
     }
 
+    public CheckBox getAdultIsInProgram() {
+        return adultIsInProgram;
+    }
+
+    public CheckBox getAdultSmokes() {
+        return adultSmokes;
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
         variableNodes = new ArrayList<>();

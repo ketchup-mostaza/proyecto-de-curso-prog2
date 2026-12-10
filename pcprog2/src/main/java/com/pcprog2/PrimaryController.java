@@ -217,7 +217,10 @@ public class PrimaryController implements Initializable {
                     if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
                         items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results));
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
-                        items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address, results));
+                        var isInProgram = controller.getAdultIsInProgram().isSelected();
+                        var smokes = controller.getAdultSmokes().isSelected();
+                        items.add(new AdultPatient(name, idNumber, new Sex(sexKind), address, results, isInProgram,
+                                smokes));
                     } else { // %ui.dialogAddPatient.old
                         items.add(new OldPatient(name, idNumber, new Sex(sexKind), address, results));
                     }
@@ -318,6 +321,8 @@ public class PrimaryController implements Initializable {
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
         var controllerResults = controller.getResults().getItems();
+        var controllerIsInProgram = controller.getIsInProgram();
+        var controllerSmokes = controller.getSmokes();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -327,6 +332,8 @@ public class PrimaryController implements Initializable {
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
         controllerResults.addAll(patient.getResults().getList());
+        controllerIsInProgram.setSelected(patient.getIsInProgram());
+        controllerSmokes.setSelected(patient.getSmokes());
         boolean showDialog;
         do {
             showDialog = false;
@@ -357,6 +364,8 @@ public class PrimaryController implements Initializable {
                     patient.getSex().setKind(sexKind);
                     patient.getAddress().setValue(address);
                     patient.getResults().setAll(controllerResults);
+                    patient.setIsInProgram(controllerIsInProgram.isSelected());
+                    patient.setSmokes(controllerSmokes.isSelected());
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditAdultPatient.error.title"));

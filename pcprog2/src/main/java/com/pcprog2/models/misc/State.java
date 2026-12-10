@@ -106,12 +106,34 @@ public class State implements Serializable {
 
     public class AdultPatientState extends PatientState {
 
-        public AdultPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+        private boolean isInProgram;
+        private boolean smokes;
+
+        public AdultPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results,
+                boolean isInProgram, boolean smokes) {
             super(name, idNumber, sexKind, address, results);
+            setIsInProgram(isInProgram);
+            setSmokes(smokes);
         }
 
         public AdultPatientState(AdultPatient patient) {
             super(patient);
+        }
+
+        public boolean getIsInProgram() {
+            return isInProgram;
+        }
+
+        public void setIsInProgram(boolean isInProgram) {
+            this.isInProgram = isInProgram;
+        }
+
+        public boolean getSmokes() {
+            return smokes;
+        }
+
+        public void setSmokes(boolean smokes) {
+            this.smokes = smokes;
         }
 
         public AdultPatient toAdultPatient() throws IntegrityException {

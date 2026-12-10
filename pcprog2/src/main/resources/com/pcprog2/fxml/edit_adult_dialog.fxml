@@ -13,6 +13,7 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ButtonType?>
 
 <DialogPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
@@ -34,22 +35,27 @@
                     <RadioButton fx:id="sexMasc" GridPane.columnIndex="1"
                         toggleGroup="$sexGroup" text="%ui.dialog.sexMasc" />
                 </children>
-                <Label GridPane.columnIndex="0" GridPane.rowIndex="3" text="%ui.dialog.address" />
-                <TextField fx:id="address" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <Label GridPane.columnIndex="0" GridPane.rowIndex="4" text="%ui.dialog.results" />
-                <VBox GridPane.columnIndex="1" GridPane.rowIndex="4" spacing="10.0">
-                    <VBox.vgrow>
-                        <Priority fx:constant="ALWAYS" />
-                    </VBox.vgrow>
-                    <children>
-                        <ListView fx:id="results" />
-                        <AnchorPane AnchorPane.topAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                            AnchorPane.bottomAnchor="0.0">
-                            <Button text="%ui.dialog.btnAddResult" onAction="#addResult" />
-                        </AnchorPane>
-                    </children>
-                </VBox>
             </GridPane>
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="3" text="%ui.dialog.address" />
+            <TextField fx:id="address" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="4" text="%ui.dialog.results" />
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="4" spacing="10.0">
+                <VBox.vgrow>
+                    <Priority fx:constant="ALWAYS" />
+                </VBox.vgrow>
+                <children>
+                    <ListView fx:id="results" />
+                    <AnchorPane AnchorPane.topAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                        AnchorPane.bottomAnchor="0.0">
+                        <Button text="%ui.dialog.btnAddResult" onAction="#addResult" />
+                    </AnchorPane>
+                </children>
+            </VBox>
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="5"
+                text="%ui.dialog.adultIsInProgram" />
+            <CheckBox fx:id="isInProgram" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="6" text="%ui.dialog.adultSmokes" />
+            <CheckBox fx:id="smokes" GridPane.columnIndex="1" GridPane.rowIndex="6" />
         </GridPane>
     </content>
     <buttonTypes>
