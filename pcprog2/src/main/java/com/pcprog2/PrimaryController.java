@@ -331,11 +331,23 @@ public class PrimaryController implements Initializable {
         var messages = App.getMessages();
         var alert = new Alert(AlertType.INFORMATION);
         alert.setTitle(messages.getString("ui.showAverageChildAge.title"));
-        var patients = App.getPatients();
-        int averageAge = patients.stream().filter(p -> p instanceof ChildPatient)
-                .map(p -> ((ChildPatient) p).getIdNumber().getAge().getYears()).reduce((a, b) -> a + b)
-                .map(p -> p / patients.size()).orElse(0);
+        var patients = App.getPatients().stream().filter(p -> p instanceof ChildPatient).toList();
+        var averageAge = patients.stream().map(p -> ((ChildPatient) p).getIdNumber().getAge().getYears())
+                .reduce((a, b) -> a + b).map(p -> p / patients.size()).orElse(0);
         alert.setContentText(messages.getString("ui.showAverageChildAge.fmt").formatted(averageAge));
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void showAverageAdultResults() {
+        var messages = App.getMessages();
+        var alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle(messages.getString("ui.showAverageAdultResults.title"));
+        var patients = App.getPatients().stream()
+                .filter(p -> p instanceof AdultPatient && ((AdultPatient) p).getIsInProgram()).toList();
+        var averageResults = patients.stream().map(p -> ((AdultPatient) p).getResults().getAverage())
+                .reduce((a, b) -> a + b).map(p -> p / patients.size()).orElse(0.0);
+        alert.setContentText(messages.getString("ui.showAverageAdultResults.fmt").formatted(averageResults));
         alert.showAndWait();
     }
 
