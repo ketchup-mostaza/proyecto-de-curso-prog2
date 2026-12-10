@@ -8,6 +8,7 @@
 <?import javafx.scene.control.RadioMenuItem?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -45,6 +46,9 @@
                <VBox.vgrow>
                   <Priority fx:constant="ALWAYS" />
                </VBox.vgrow>
+               <placeholder>
+                  <Label text="%ui.table.placeholder" />
+               </placeholder>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
