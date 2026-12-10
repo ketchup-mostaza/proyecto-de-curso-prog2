@@ -29,11 +29,12 @@
                     <children>
                         <Label GridPane.columnIndex="0" GridPane.rowIndex="0"
                             text="%ui.dialogAddPatient.patientKind" />
-                        <ChoiceBox fx:id="choiceBox" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <ChoiceBox fx:id="choiceBox" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                            onAction="#changePatientType" />
                     </children>
                 </GridPane>
                 <Separator />
-                <GridPane hgap="10.0" vgap="10.0">
+                <GridPane fx:id="gridPane" hgap="10.0" vgap="10.0">
                     <children>
                         <Label GridPane.columnIndex="0" GridPane.rowIndex="0" text="%ui.dialog.name" />
                         <TextField fx:id="name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
