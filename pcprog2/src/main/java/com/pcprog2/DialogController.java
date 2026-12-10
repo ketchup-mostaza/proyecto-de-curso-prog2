@@ -87,6 +87,14 @@ public class DialogController implements Initializable {
         return results;
     }
 
+    public TextField getChildClinicNumber() {
+        return childClinicNumber;
+    }
+
+    public CheckBox getChildIsVaxxed() {
+        return childIsVaxxed;
+    }
+
     public CheckBox getAdultIsInProgram() {
         return adultIsInProgram;
     }

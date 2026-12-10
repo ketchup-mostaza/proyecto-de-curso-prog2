@@ -215,7 +215,16 @@ public class PrimaryController implements Initializable {
                     }
                     results.addAll(controller.getResults().getItems());
                     if (type.equals(messages.getString("ui.dialogAddPatient.child"))) {
-                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results));
+                        int clinicNumber;
+                        try {
+                            clinicNumber = Integer.parseInt(controller.getChildClinicNumber().getText());
+                        } catch (NumberFormatException e) {
+                            throw new IntegrityException(
+                                    messages.getString("models.patient.child.invalidClinicNumberError"));
+                        }
+                        var isVaxxed = controller.getChildIsVaxxed().isSelected();
+                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results, clinicNumber,
+                                isVaxxed));
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
                         var isInProgram = controller.getAdultIsInProgram().isSelected();
                         var smokes = controller.getAdultSmokes().isSelected();
@@ -258,6 +267,8 @@ public class PrimaryController implements Initializable {
         var controllerSexMasc = controller.getSexMasc();
         var controllerAddress = controller.getAddress();
         var controllerResults = controller.getResults().getItems();
+        var controllerClinicNumber = controller.getClinicNumber();
+        var controllerIsVaxxed = controller.getIsVaxxed();
         controllerName.setText(patient.getName().getProperty().getValue());
         controllerIdNumber.setText(patient.getIdNumber().getProperty().getValue());
         if (patient.getSex().getKind() == SexKind.FEM) {
@@ -267,6 +278,8 @@ public class PrimaryController implements Initializable {
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
         controllerResults.addAll(patient.getResults().getList());
+        controllerClinicNumber.setText(patient.getClinicNumber() + "");
+        controllerIsVaxxed.setSelected(patient.getIsVaxxed());
         boolean showDialog;
         do {
             showDialog = false;
@@ -282,6 +295,13 @@ public class PrimaryController implements Initializable {
                         sexKind = SexKind.MASC;
                     }
                     var address = controllerAddress.getText();
+                    int clinicNumber;
+                    try {
+                        clinicNumber = Integer.parseInt(controllerClinicNumber.getText());
+                    } catch (NumberFormatException e) {
+                        throw new IntegrityException(
+                                messages.getString("models.patient.child.invalidClinicNumberError"));
+                    }
                     var items = table.getItems();
                     if (!patient.getName().getProperty().getValue().equals(name)
                             && items.stream().anyMatch(p -> p.getName().getProperty().getValue().equals(name))) {
@@ -297,6 +317,8 @@ public class PrimaryController implements Initializable {
                     patient.getSex().setKind(sexKind);
                     patient.getAddress().setValue(address);
                     patient.getResults().setAll(controllerResults);
+                    patient.setClinicNumber(clinicNumber);
+                    patient.setIsVaxxed(controller.getIsVaxxed().isSelected());
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditChildPatient.error.title"));

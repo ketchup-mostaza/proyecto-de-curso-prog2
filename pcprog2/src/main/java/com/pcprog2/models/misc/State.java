@@ -84,12 +84,34 @@ public class State implements Serializable {
 
     public class ChildPatientState extends PatientState {
 
-        public ChildPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results) {
+        private int clinicNumber;
+        private boolean isVaxxed;
+
+        public ChildPatientState(String name, String idNumber, SexKind sexKind, String address, List<Integer> results,
+                int clinicNumber, boolean isVaxxed) {
             super(name, idNumber, sexKind, address, results);
+            setClinicNumber(clinicNumber);
+            setIsVaxxed(isVaxxed);
         }
 
         public ChildPatientState(ChildPatient patient) {
             super(patient);
+        }
+
+        public int getClinicNumber() {
+            return clinicNumber;
+        }
+
+        public void setClinicNumber(int clinicNumber) {
+            this.clinicNumber = clinicNumber;
+        }
+
+        public boolean getIsVaxxed() {
+            return isVaxxed;
+        }
+
+        public void setIsVaxxed(boolean isVaxxed) {
+            this.isVaxxed = isVaxxed;
         }
 
         public ChildPatient toChildPatient() throws IntegrityException {
@@ -99,7 +121,7 @@ public class State implements Serializable {
             var address = new Address(getAddress());
             var results = new Results();
             results.setAll(getResults());
-            return new ChildPatient(name, idNumber, sex, address, results);
+            return new ChildPatient(name, idNumber, sex, address, results, clinicNumber, isVaxxed);
         }
 
     }
@@ -118,6 +140,8 @@ public class State implements Serializable {
 
         public AdultPatientState(AdultPatient patient) {
             super(patient);
+            setIsInProgram(patient.getIsInProgram());
+            setSmokes(patient.getSmokes());
         }
 
         public boolean getIsInProgram() {
@@ -143,7 +167,7 @@ public class State implements Serializable {
             var address = new Address(getAddress());
             var results = new Results();
             results.setAll(getResults());
-            return new AdultPatient(name, idNumber, sex, address, results);
+            return new AdultPatient(name, idNumber, sex, address, results, isInProgram, smokes);
         }
 
     }
