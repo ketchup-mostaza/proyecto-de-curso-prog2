@@ -27,6 +27,10 @@ public class App extends Application {
         return messages;
     }
 
+    public static Scene getScene() {
+        return scene;
+    }
+
     public static List<Patient> getPatients() {
         return patients;
     }

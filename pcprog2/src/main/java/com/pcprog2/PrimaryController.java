@@ -1,6 +1,8 @@
 package com.pcprog2;
 
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -16,6 +18,7 @@ import com.pcprog2.models.Results;
 import com.pcprog2.models.Sex;
 import com.pcprog2.models.Sex.SexKind;
 import com.pcprog2.models.misc.IntegrityException;
+import com.pcprog2.models.misc.State;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
@@ -37,6 +40,7 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.input.MouseButton;
+import javafx.stage.FileChooser;
 
 public class PrimaryController implements Initializable {
 
@@ -76,6 +80,7 @@ public class PrimaryController implements Initializable {
                         try {
                             showEditPatientDialog(patient);
                         } catch (IOException e) {
+                            e.printStackTrace();
                         }
                     });
                     var menuDelete = new MenuItem(bundle.getString("ui.table.contextMenu.delete"));
@@ -108,6 +113,23 @@ public class PrimaryController implements Initializable {
 
     @FXML
     private void exportData() {
+        var fileChooser = new FileChooser();
+        var selectedFile = fileChooser.showSaveDialog(App.getScene().getWindow());
+        if (selectedFile != null) {
+            var state = new State(App.getPatients());
+            try {
+                var fileOutputStream = new FileOutputStream(selectedFile);
+                var objectOutputStream = new ObjectOutputStream(fileOutputStream);
+                objectOutputStream.writeObject(state);
+                objectOutputStream.close();
+                fileOutputStream.close();
+            } catch (IOException e) {
+                var alert = new Alert(AlertType.ERROR);
+                var messages = App.getMessages();
+                alert.setTitle(messages.getString("ui.exportData.error.title"));
+                alert.setContentText(messages.getString("ui.exportData.error.info") + " " + e.getMessage());
+            }
+        }
     }
 
     @FXML
