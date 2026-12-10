@@ -8,6 +8,7 @@ import com.pcprog2.App;
 import com.pcprog2.models.Address;
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.ClinicNumber;
 import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
 import com.pcprog2.models.OldPatient;
@@ -121,6 +122,7 @@ public class State implements Serializable {
             var address = new Address(getAddress());
             var results = new Results();
             results.setAll(getResults());
+            var clinicNumber = new ClinicNumber(this.clinicNumber);
             return new ChildPatient(name, idNumber, sex, address, results, clinicNumber, isVaxxed);
         }
 

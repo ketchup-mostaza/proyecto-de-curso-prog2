@@ -21,6 +21,10 @@ public class Results {
         return new ReadOnlyListWrapper<>(list);
     }
 
+    public void setAll(Results results) {
+        list.setAll(results.getList());
+    }
+
     public void setAll(Collection<? extends Integer> c) throws IntegrityException {
         if (c.stream().anyMatch(e -> e < 0 || e > 100)) {
             throw new IntegrityException(App.getMessages().getString("models.patients.invalidResultManyError"));

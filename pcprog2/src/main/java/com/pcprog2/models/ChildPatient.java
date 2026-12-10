@@ -1,30 +1,25 @@
 package com.pcprog2.models;
 
-import com.pcprog2.App;
 import com.pcprog2.models.misc.IntegrityException;
 
 public class ChildPatient extends Patient {
 
-    private int clinicNumber;
+    private ClinicNumber clinicNumber;
     private boolean isVaxxed;
 
-    public ChildPatient(Name name, IdNumber idNumber, Sex sex, Address address, Results results, int clinicNumber,
-            boolean isVaxxed)
-            throws IntegrityException {
+    public ChildPatient(Name name, IdNumber idNumber, Sex sex, Address address, Results results,
+            ClinicNumber clinicNumber, boolean isVaxxed) throws IntegrityException {
         super(name, idNumber, sex, address, results);
-        setClinicNumber(clinicNumber);
+        this.clinicNumber = clinicNumber;
         setIsVaxxed(isVaxxed);
     }
 
-    public int getClinicNumber() {
+    public ClinicNumber getClinicNumber() {
         return clinicNumber;
     }
 
-    public void setClinicNumber(int clinicNumber) throws IntegrityException {
-        if (clinicNumber < 0) {
-            throw new IntegrityException(App.getMessages().getString("models.patient.child.invalidClinicNumberError"));
-        }
-        this.clinicNumber = clinicNumber;
+    public void setClinicNumber(ClinicNumber clinicNumber) throws IntegrityException {
+        this.clinicNumber.setValue(clinicNumber.getValue());
     }
 
     public boolean getIsVaxxed() {

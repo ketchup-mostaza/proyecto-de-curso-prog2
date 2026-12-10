@@ -23,8 +23,16 @@ public abstract class Patient {
         return name;
     }
 
+    public void setName(Name name) throws IntegrityException {
+        this.name.setValue(name.getProperty().getValue());
+    }
+
     public IdNumber getIdNumber() {
         return idNumber;
+    }
+
+    public void setIdNumber(IdNumber idNumber) throws IntegrityException {
+        this.idNumber.setValue(idNumber.getProperty().getValue());
     }
 
     public Sex getSex() {
@@ -35,8 +43,16 @@ public abstract class Patient {
         return address;
     }
 
+    public void setAddress(Address address) throws IntegrityException {
+        this.address.setValue(address.getProperty().getValue());
+    }
+
     public Results getResults() {
         return results;
+    }
+
+    public void setResults(Results results) {
+        this.results.setAll(results);
     }
 
 }

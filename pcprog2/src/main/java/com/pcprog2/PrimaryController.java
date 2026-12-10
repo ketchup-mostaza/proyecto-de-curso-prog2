@@ -12,6 +12,7 @@ import java.util.ResourceBundle;
 import com.pcprog2.models.Address;
 import com.pcprog2.models.AdultPatient;
 import com.pcprog2.models.ChildPatient;
+import com.pcprog2.models.ClinicNumber;
 import com.pcprog2.models.IdNumber;
 import com.pcprog2.models.Name;
 import com.pcprog2.models.OldPatient;
@@ -223,8 +224,8 @@ public class PrimaryController implements Initializable {
                                     messages.getString("models.patient.child.invalidClinicNumberError"));
                         }
                         var isVaxxed = controller.getChildIsVaxxed().isSelected();
-                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results, clinicNumber,
-                                isVaxxed));
+                        items.add(new ChildPatient(name, idNumber, new Sex(sexKind), address, results,
+                                new ClinicNumber(clinicNumber), isVaxxed));
                     } else if (type.equals(messages.getString("ui.dialogAddPatient.adult"))) {
                         var isInProgram = controller.getAdultIsInProgram().isSelected();
                         var smokes = controller.getAdultSmokes().isSelected();
@@ -278,7 +279,7 @@ public class PrimaryController implements Initializable {
         }
         controllerAddress.setText(patient.getAddress().getProperty().getValue());
         controllerResults.addAll(patient.getResults().getList());
-        controllerClinicNumber.setText(patient.getClinicNumber() + "");
+        controllerClinicNumber.setText(patient.getClinicNumber().getValue() + "");
         controllerIsVaxxed.setSelected(patient.getIsVaxxed());
         boolean showDialog;
         do {
@@ -286,37 +287,41 @@ public class PrimaryController implements Initializable {
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = controllerName.getText();
-                    var idNumber = controllerIdNumber.getText();
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
                     SexKind sexKind;
                     if (controllerSexFem.isSelected()) {
                         sexKind = SexKind.FEM;
                     } else {
                         sexKind = SexKind.MASC;
                     }
-                    var address = controllerAddress.getText();
-                    int clinicNumber;
+                    var address = new Address(controllerAddress.getText());
+                    var results = new Results();
+                    results.setAll(controllerResults);
+                    ClinicNumber clinicNumber;
                     try {
-                        clinicNumber = Integer.parseInt(controllerClinicNumber.getText());
+                        var number = Integer.parseInt(controllerClinicNumber.getText());
+                        clinicNumber = new ClinicNumber(number);
                     } catch (NumberFormatException e) {
                         throw new IntegrityException(
                                 messages.getString("models.patient.child.invalidClinicNumberError"));
                     }
                     var items = table.getItems();
-                    if (!patient.getName().getProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getName().getProperty().getValue().equals(name))) {
+                    if (!patient.getName().getProperty().getValue().equals(name.getProperty().getValue())
+                            && items.stream().anyMatch(
+                                    p -> p.getName().getProperty().getValue().equals(name.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber)
-                            && items.stream()
-                                    .anyMatch(p -> p.getIdNumber().getProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber.getProperty().getValue())
+                            && items.stream().anyMatch(p -> p.getIdNumber().getProperty().getValue()
+                                    .equals(idNumber.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.getName().setValue(name);
-                    patient.getIdNumber().setValue(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                     patient.getSex().setKind(sexKind);
-                    patient.getAddress().setValue(address);
-                    patient.getResults().setAll(controllerResults);
+                    patient.setAddress(address);
+                    patient.setResults(results);
                     patient.setClinicNumber(clinicNumber);
                     patient.setIsVaxxed(controller.getIsVaxxed().isSelected());
                 } catch (IntegrityException e) {
@@ -362,30 +367,33 @@ public class PrimaryController implements Initializable {
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = controllerName.getText();
-                    var idNumber = controllerIdNumber.getText();
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
                     SexKind sexKind;
                     if (controllerSexFem.isSelected()) {
                         sexKind = SexKind.FEM;
                     } else {
                         sexKind = SexKind.MASC;
                     }
-                    var address = controllerAddress.getText();
+                    var address = new Address(controllerAddress.getText());
+                    var results = new Results();
+                    results.setAll(controllerResults);
                     var items = table.getItems();
-                    if (!patient.getName().getProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getName().getProperty().getValue().equals(name))) {
+                    if (!patient.getName().getProperty().getValue().equals(name.getProperty().getValue())
+                            && items.stream().anyMatch(
+                                    p -> p.getName().getProperty().getValue().equals(name.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber)
-                            && items.stream()
-                                    .anyMatch(p -> p.getIdNumber().getProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber.getProperty().getValue())
+                            && items.stream().anyMatch(p -> p.getIdNumber().getProperty().getValue()
+                                    .equals(idNumber.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.getName().setValue(name);
-                    patient.getIdNumber().setValue(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                     patient.getSex().setKind(sexKind);
-                    patient.getAddress().setValue(address);
-                    patient.getResults().setAll(controllerResults);
+                    patient.setAddress(address);
+                    patient.setResults(results);
                     patient.setIsInProgram(controllerIsInProgram.isSelected());
                     patient.setSmokes(controllerSmokes.isSelected());
                 } catch (IntegrityException e) {
@@ -427,30 +435,33 @@ public class PrimaryController implements Initializable {
             var result = dialog.showAndWait();
             if (result.isPresent() && result.get().getButtonData() == ButtonData.OK_DONE) {
                 try {
-                    var name = controllerName.getText();
-                    var idNumber = controllerIdNumber.getText();
+                    var name = new Name(controllerName.getText());
+                    var idNumber = new IdNumber(controllerIdNumber.getText());
                     SexKind sexKind;
                     if (controllerSexFem.isSelected()) {
                         sexKind = SexKind.FEM;
                     } else {
                         sexKind = SexKind.MASC;
                     }
-                    var address = controllerAddress.getText();
+                    var address = new Address(controllerAddress.getText());
+                    var results = new Results();
+                    results.setAll(controllerResults);
                     var items = table.getItems();
-                    if (!patient.getName().getProperty().getValue().equals(name)
-                            && items.stream().anyMatch(p -> p.getName().getProperty().getValue().equals(name))) {
+                    if (!patient.getName().getProperty().getValue().equals(name.getProperty().getValue())
+                            && items.stream().anyMatch(
+                                    p -> p.getName().getProperty().getValue().equals(name.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.nameExistsError"));
                     }
-                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber)
-                            && items.stream()
-                                    .anyMatch(p -> p.getIdNumber().getProperty().getValue().equals(idNumber))) {
+                    if (!patient.getIdNumber().getProperty().getValue().equals(idNumber.getProperty().getValue())
+                            && items.stream().anyMatch(p -> p.getIdNumber().getProperty().getValue()
+                                    .equals(idNumber.getProperty().getValue()))) {
                         throw new IntegrityException(messages.getString("models.table.idNumberExistsError"));
                     }
-                    patient.getName().setValue(name);
-                    patient.getIdNumber().setValue(idNumber);
+                    patient.setName(name);
+                    patient.setIdNumber(idNumber);
                     patient.getSex().setKind(sexKind);
-                    patient.getAddress().setValue(address);
-                    patient.getResults().setAll(controllerResults);
+                    patient.setAddress(address);
+                    patient.setResults(results);
                 } catch (IntegrityException e) {
                     var alert = new Alert(AlertType.ERROR);
                     alert.setTitle(messages.getString("ui.dialogEditOldPatient.error.title"));
