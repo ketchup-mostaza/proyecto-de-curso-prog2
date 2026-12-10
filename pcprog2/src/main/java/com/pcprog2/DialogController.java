@@ -204,6 +204,7 @@ public class DialogController implements Initializable {
         oldMainDisease.getItems().setAll(diseases);
         oldMainDisease.setValue(diseases[0]);
         gridPane.add(oldMainDisease, 1, 6);
+        variableNodes.add(oldMainDisease);
     }
 
     @FXML
