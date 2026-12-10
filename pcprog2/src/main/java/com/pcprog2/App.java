@@ -19,6 +19,7 @@ public class App extends Application {
     private static final int DEFAULT_WIDTH = 800;
     private static final int DEFAULT_HEIGHT = 600;
 
+    private static Stage stage;
     private static ResourceBundle messages;
     private static Scene scene;
     private static ObservableList<Patient> patients;
@@ -37,9 +38,11 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        App.stage = stage;
         Locale.setDefault(Locale.ENGLISH);
         patients = FXCollections.observableArrayList();
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", Locale.forLanguageTag("es"));
+        stage.setTitle(messages.getString("app.title"));
         scene = new Scene(loadFXML("primary"), DEFAULT_WIDTH, DEFAULT_HEIGHT);
         stage.setScene(scene);
         stage.setMinWidth(DEFAULT_WIDTH);
@@ -54,6 +57,7 @@ public class App extends Application {
 
     public static void setRoot(Locale locale) throws IOException {
         messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", locale);
+        stage.setTitle(messages.getString("app.title"));
         var fxmlLoader = new FXMLLoader(App.class.getResource("fxml/primary.fxml"), messages);
         scene.setRoot(fxmlLoader.load());
         PrimaryController controller = fxmlLoader.getController();
