@@ -22,13 +22,7 @@ public class Results {
     }
 
     public double getAverage() {
-        double result;
-        if (list.isEmpty()) {
-            result = 0;
-        } else {
-            result = list.stream().reduce((a, b) -> a + b).get() / list.size();
-        }
-        return result;
+        return list.stream().reduce((a, b) -> a + b).map(i -> i / list.size()).orElse(0);
     }
 
     public void setAll(Results results) {
