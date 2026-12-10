@@ -4,6 +4,8 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.RadioMenuItem?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TableColumn?>
@@ -19,6 +21,15 @@
          <Menu text="%ui.menuBar.file">
             <MenuItem text="%ui.menuBar.file.importData" onAction="#importData" />
             <MenuItem text="%ui.menuBar.file.exportData" onAction="#exportData" />
+            <Menu text="%ui.menuBar.file.language">
+               <fx:define>
+                  <ToggleGroup fx:id="languageGroup" />
+               </fx:define>
+               <RadioMenuItem fx:id="languageSpanish" toggleGroup="$languageGroup" selected="true"
+                  text="%ui.menuBar.file.language.spanish" onAction="#switchLanguageToSpanish" />
+               <RadioMenuItem fx:id="languageEnglish" toggleGroup="$languageGroup"
+                  text="%ui.menuBar.file.language.english" onAction="#switchLanguageToEnglish" />
+            </Menu>
             <MenuItem text="%ui.menuBar.file.exit" onAction="#exitApp" />
          </Menu>
          <Menu text="%ui.menuBar.patients">

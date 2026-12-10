@@ -2,6 +2,7 @@ package com.pcprog2;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import com.pcprog2.models.Address;
@@ -27,15 +28,21 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.input.MouseButton;
 
 public class PrimaryController implements Initializable {
 
+    @FXML
+    private RadioMenuItem languageSpanish;
+    @FXML
+    private RadioMenuItem languageEnglish;
     @FXML
     private TableView<Patient> table;
     @FXML
@@ -46,6 +53,14 @@ public class PrimaryController implements Initializable {
     private TableColumn<Patient, String> columnIdNumber;
     @FXML
     private TableColumn<Patient, String> columnSex;
+
+    public RadioMenuItem getLanguageSpanish() {
+        return languageSpanish;
+    }
+
+    public RadioMenuItem getLanguageEnglish() {
+        return languageEnglish;
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle bundle) {
@@ -91,6 +106,16 @@ public class PrimaryController implements Initializable {
 
     @FXML
     private void exportData() {
+    }
+
+    @FXML
+    private void switchLanguageToSpanish() throws IOException {
+        App.setRoot(Locale.forLanguageTag("es"));
+    }
+
+    @FXML
+    private void switchLanguageToEnglish() throws IOException {
+        App.setRoot(Locale.ENGLISH);
     }
 
     @FXML

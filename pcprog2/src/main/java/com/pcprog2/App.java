@@ -25,7 +25,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         Locale.setDefault(Locale.ENGLISH);
-        messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages");
+        messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", Locale.forLanguageTag("es"));
         scene = new Scene(loadFXML("primary"), DEFAULT_WIDTH, DEFAULT_HEIGHT);
         stage.setScene(scene);
         stage.setMinWidth(DEFAULT_WIDTH);
@@ -36,6 +36,18 @@ public class App extends Application {
     private static Parent loadFXML(String fxml) throws IOException {
         var fxmlLoader = new FXMLLoader(App.class.getResource("fxml/" + fxml + ".fxml"), messages);
         return fxmlLoader.load();
+    }
+
+    public static void setRoot(Locale locale) throws IOException {
+        messages = ResourceBundle.getBundle("com.pcprog2.i18n.messages", locale);
+        var fxmlLoader = new FXMLLoader(App.class.getResource("fxml/primary.fxml"), messages);
+        scene.setRoot(fxmlLoader.load());
+        PrimaryController controller = fxmlLoader.getController();
+        if (locale.equals(Locale.ENGLISH)) {
+            controller.getLanguageEnglish().setSelected(true);
+        } else {
+            controller.getLanguageSpanish().setSelected(true);
+        }
     }
 
     public static void main(String[] args) {
