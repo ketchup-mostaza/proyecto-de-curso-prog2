@@ -340,8 +340,28 @@ public class PrimaryController implements Initializable {
         var patients = App.getPatients().stream().filter(p -> p instanceof ChildPatient).toList();
         var averageAge = patients.stream().map(p -> ((ChildPatient) p).getIdNumber().getAge().getYears())
                 .reduce((a, b) -> a + b).map(p -> p / patients.size()).orElse(0);
-        alert.setContentText(messages.getString("ui.showAverageChildAge.fmt").formatted(averageAge));
+        alert.setContentText(
+                messages.getString(averageAge == 1 ? "ui.showAverageChildAge.fmt" : "ui.showAverageChildAgeMany.fmt")
+                        .formatted(averageAge));
         alert.showAndWait();
+    }
+
+    @FXML
+    private void showVaxxedChildren() throws IOException {
+        var dialog = new Dialog<ButtonType>();
+        var messages = App.getMessages();
+        dialog.setTitle(messages.getString("ui.showVaxxedChildren.title"));
+        var fxmlLoader = new FXMLLoader(PrimaryController.class.getResource("fxml/vaxxed_children_dialog.fxml"),
+                messages);
+        dialog.setDialogPane(fxmlLoader.load());
+        List<ChildPatient> patients = App.getPatients().stream()
+                .filter(p -> p instanceof ChildPatient && ((ChildPatient) p).getIsVaxxed()).map(p -> (ChildPatient) p)
+                .toList();
+        VaxxedChildrenDialogController controller = fxmlLoader.getController();
+        controller.getHeader().setText(messages.getString("ui.showVaxxedChildren.fmt").formatted(patients.size()));
+        controller.getPatients().getItems()
+                .setAll(patients.stream().map(p -> p.getName().getProperty().getValue()).toList());
+        dialog.showAndWait();
     }
 
     @FXML
@@ -356,6 +376,10 @@ public class PrimaryController implements Initializable {
                 .reduce((a, b) -> a + b).map(p -> p / patients.size()).orElse(0.0);
         alert.setContentText(messages.getString("ui.showAverageAdultResults.fmt").formatted(averageResults));
         alert.showAndWait();
+    }
+
+    @FXML
+    private void showOldInfo() throws IOException {
     }
 
     private void showEditPatientDialog(Patient patient) throws IOException {
